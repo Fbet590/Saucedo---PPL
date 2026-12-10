@@ -103,7 +103,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     sectionCta: 'Get My $7,000 Package',
     mode: 'summary',
     summary: { name: 'Flat-Rate Backyard Package', price: '$7,000' },
-    pinned: { label: 'Your package', title: '$7,000 package' },
+    pinned: { label: '', title: '' },
     offer: 'Locked $7K Flat-Rate Package',
     packageLabel: '$7,000 Flat-Rate Backyard Package',
     impliedBudget: '$7,000 - $10,000',

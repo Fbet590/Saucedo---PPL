@@ -169,6 +169,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
   const meta = resolveLeadMeta(variantId, tierId)
   const pinnedTitle = variantId === 'c' ? `${tier?.name ?? ''} Package` : variant.pinned.title
   const pinnedPrice = variantId === 'c' ? tier?.price : variant.pinned.price
+  const showHeader = Boolean(variant.pinned.label || pinnedTitle || pinnedPrice)
 
   const errors = (key: FieldKey) => fieldError(key, values)
   const showError = (key: FieldKey) => (touched[key] ? errors(key) : '')
@@ -247,24 +248,27 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
 
   return (
     <div className="mx-auto w-full max-w-lg overflow-hidden rounded-[2rem] border border-border bg-card shadow-[0_30px_80px_-20px_rgb(0_0_0/0.18)]">
-      {/* Pinned package header — visible on every step */}
-      <div className="flex items-center justify-between gap-4 border-b border-border bg-primary px-6 py-5 sm:px-8">
-        <div className="min-w-0">
-          {variant.pinned.label && (
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
-              {variant.pinned.label}
+      {showHeader && (
+        <div className="flex items-center justify-between gap-4 border-b border-border bg-primary px-6 py-5 sm:px-8">
+          <div className="min-w-0">
+            {variant.pinned.label && (
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
+                {variant.pinned.label}
+              </p>
+            )}
+            {pinnedTitle && (
+              <p className="mt-0.5 text-balance font-display text-xl font-extrabold leading-tight text-primary-foreground">
+                {pinnedTitle}
+              </p>
+            )}
+          </div>
+          {pinnedPrice && (
+            <p className="shrink-0 font-display text-2xl font-extrabold text-primary-foreground">
+              {pinnedPrice}
             </p>
           )}
-          <p className="mt-0.5 text-balance font-display text-xl font-extrabold leading-tight text-primary-foreground">
-            {pinnedTitle}
-          </p>
         </div>
-        {pinnedPrice && (
-          <p className="shrink-0 font-display text-2xl font-extrabold text-primary-foreground">
-            {pinnedPrice}
-          </p>
-        )}
-      </div>
+      )}
 
       <div className="relative p-4 sm:p-10">
         {step !== 3 && (
