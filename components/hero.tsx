@@ -27,6 +27,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
   const isOrange = variantId === 'c'
   const isLime = variantId === 'a'
   const isBlue = variantId === 'd'
+  const isEmber = variantId === 'e'
   const keyWord = hero.line2.split(' ').pop() ?? ''
   const priceUnderline = isOrange
     ? `${size} underline decoration-orange decoration-[3px] underline-offset-[10px]`
@@ -46,7 +47,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 text-center">
         <h1 className="font-display font-extrabold leading-[0.95] tracking-tight text-balance">
           <RevealWords text={hero.line1} wordClassName={size} wordClassNames={{ '3rd': LARGE_WORD_SIZE }} />
-          <span className="block text-primary">
+          <span className={isEmber ? 'block text-[#FB9109]' : 'block text-primary'}>
             <RevealWords
               text={hero.line2}
               delay={0.18}
