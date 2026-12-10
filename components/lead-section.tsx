@@ -19,9 +19,11 @@ function PackageSummary({ variantId }: { variantId: VariantId }) {
       <div className="overflow-hidden rounded-2xl border border-primary/30 bg-primary text-primary-foreground shadow-[0_12px_40px_-12px_var(--color-primary)]">
         <div className="flex items-center justify-between gap-4 px-6 py-5">
           <h3 className="text-left font-display text-xl font-bold">{summary.name}</h3>
-          <span className="shrink-0 font-display text-2xl font-extrabold tracking-tight">
-            {summary.price}
-          </span>
+          {summary.price && (
+            <span className="shrink-0 font-display text-2xl font-extrabold tracking-tight">
+              {summary.price}
+            </span>
+          )}
         </div>
         <div className="border-t border-primary-foreground/20 px-6 pb-6 pt-5">
           <ul className="flex flex-col gap-3">
@@ -30,12 +32,12 @@ function PackageSummary({ variantId }: { variantId: VariantId }) {
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary-foreground/20">
                   <Check className="h-3.5 w-3.5 text-primary-foreground" aria-hidden />
                 </span>
-                <span className={`text-lg font-bold ${STARTER_FEATURE_STYLES[i]}`}>{f}</span>
+                <span className={`${summary.featureSize ?? 'text-lg'} font-bold ${STARTER_FEATURE_STYLES[i]}`}>{f}</span>
               </li>
             ))}
           </ul>
           {summary.note && (
-            <p className="mt-5 border-t border-primary-foreground/20 pt-4 text-pretty text-base font-medium text-primary-foreground/90">
+            <p className={`mt-5 border-t border-primary-foreground/20 pt-4 text-pretty ${summary.noteSize ?? 'text-base'} font-medium text-primary-foreground/90`}>
               {summary.note}
             </p>
           )}

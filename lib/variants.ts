@@ -77,7 +77,13 @@ export type VariantConfig = {
   section: { eyebrow: string; title: string; accent: string; accentClassName?: string }
   mode: 'summary' | 'tiers' | 'none'
   sectionCta?: string
-  summary?: { name: string; price: string; note?: string }
+  summary?: {
+    name: string
+    price?: string
+    note?: string
+    noteSize?: string
+    featureSize?: string
+  }
   pinned: { label: string; title: string; price?: string; titleSize?: string }
   offer: string
   packageLabel: string
@@ -122,8 +128,9 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     mode: 'summary',
     summary: {
       name: '$7K Starter Package',
-      price: 'From $7,000',
-      note: 'Need more? We customize — turf, pavers, pergolas, outdoor kitchens, fire features',
+      note: 'Need more? We can customize and add more!',
+      noteSize: 'text-xl',
+      featureSize: 'text-base',
     },
     pinned: { label: '', title: 'Have us reach out to you!', titleSize: 'text-2xl' },
     offer: 'Starting at $7,000',
