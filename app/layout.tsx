@@ -4,6 +4,7 @@ import { Inter, Bricolage_Grotesque } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import { SmoothScroll } from '@/components/smooth-scroll'
+import { DomSafety } from '@/components/dom-safety'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -62,6 +63,7 @@ export default function RootLayout({
             alt=""
           />
         </noscript>
+        <DomSafety />
         <SmoothScroll>{children}</SmoothScroll>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
