@@ -50,7 +50,7 @@ export const TIERS: Tier[] = [
     price: '$12,000',
     priceNumber: 12000,
     impliedBudget: '$12,000 - $15,000',
-    options: `${STARTER_OPTIONS}, Pergola OR outdoor kitchen, 500 sq ft of hardscape`,
+    options: `${STARTER_OPTIONS}, Outdoor kitchen`,
     featured: true,
   },
   {
