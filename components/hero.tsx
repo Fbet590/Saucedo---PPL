@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight, Zap } from 'lucide-react'
 import { RevealWords } from '@/components/reveal'
 import { VARIANTS, type VariantId } from '@/lib/variants'
@@ -18,32 +17,6 @@ const LIME_CTA = DEFAULT_CTA.replace('text-primary-foreground', 'text-[#fcfcfc]'
 // Variant C: solid orange, lifts and darkens on hover
 const ORANGE_CTA =
   'group relative inline-flex items-center gap-2 whitespace-nowrap rounded-[12px] bg-orange px-6 py-4 text-lg font-bold text-accent-foreground shadow-[0_6px_18px_-4px_rgb(245_124_0/0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-hover hover:shadow-[0_14px_30px_-6px_rgb(230_81_0/0.6)] active:translate-y-0 active:scale-95 sm:px-8 sm:text-xl'
-
-function RotatingSubhead({ lines }: { lines: string[] }) {
-  const [index, setIndex] = useState(0)
-
-  useEffect(() => {
-    const t = setInterval(() => setIndex((i) => (i + 1) % lines.length), 4500)
-    return () => clearInterval(t)
-  }, [lines.length])
-
-  return (
-    <div className="flex min-h-21 items-start justify-center sm:min-h-[3.5rem]" aria-live="polite">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.p
-          key={index}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-xl text-pretty text-lg font-medium text-foreground/70 sm:text-xl"
-        >
-          {lines[index]}
-        </motion.p>
-      </AnimatePresence>
-    </div>
-  )
-}
 
 export function Hero({ variantId }: { variantId: VariantId }) {
   const { hero } = VARIANTS[variantId]
@@ -92,16 +65,6 @@ export function Hero({ variantId }: { variantId: VariantId }) {
           >
             {hero.subhead}
           </motion.p>
-        )}
-
-        {hero.rotating && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
-          >
-            <RotatingSubhead lines={hero.rotating} />
-          </motion.div>
         )}
 
         <motion.div

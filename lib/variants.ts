@@ -52,7 +52,6 @@ export type VariantConfig = {
     compact?: boolean
     subhead: string
     subheadSize?: string
-    rotating?: string[]
     trustLine?: string
     cta: string
   }
@@ -158,11 +157,6 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
       line2: 'Get your last one with us!',
       compact: true,
       subhead: '',
-      rotating: [
-        'Looking for a second bid?',
-        'Already shopping around? Get one more quote before you commit.',
-        'Checking up on pricing? Have us give you a bid!',
-      ],
       cta: 'Get My Second Opinion',
     },
     section: { eyebrow: 'Second opinion', title: 'Compare before', accent: 'you commit.' },
