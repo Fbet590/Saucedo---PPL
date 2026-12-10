@@ -8,7 +8,7 @@ import {
 } from '@/lib/validation'
 
 const DEFAULT_GHL_WEBHOOK =
-  'https://services.leadconnectorhq.com/hooks/NnkTF5Tofs6PsscmI4EX/webhook-trigger/1ac33945-1d32-4298-a33e-caca0d768448'
+  'https://services.leadconnectorhq.com/hooks/5xmJQ9GnZ2epwQjXcomF/webhook-trigger/9d489a0c-0683-4cb0-b02e-51fbeb0cc70b'
 
 function webhookUrls() {
   const primary = process.env.GHL_WEBHOOK_URL || DEFAULT_GHL_WEBHOOK
@@ -56,8 +56,13 @@ export async function POST(req: Request) {
   const tier = variant === 'c' ? findTier(str('tier')) : undefined
   const meta = resolveLeadMeta(variant, tier?.id, multipleBids)
 
+  // `name` stays as sent today; the split fields cover a GHL mapping on firstName/lastName
+  const [firstName, ...lastNameParts] = name.split(/\s+/)
+
   const payload = {
     name,
+    firstName,
+    lastName: lastNameParts.join(' '),
     phone,
     email,
     multipleBids,
