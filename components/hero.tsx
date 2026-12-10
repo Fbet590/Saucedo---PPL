@@ -7,7 +7,7 @@ import { RevealWords } from '@/components/reveal'
 import { VARIANTS, type VariantId } from '@/lib/variants'
 
 // About 15% larger than the headline size at each breakpoint, so a single word stands out.
-const LARGE_WORD_SIZE = 'text-[41px] min-[400px]:text-[55px] sm:text-[69px] md:text-[83px]'
+const LARGE_WORD_SIZE = 'text-[60px]'
 
 const DEFAULT_CTA =
   'group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 py-4 text-lg font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-95 sm:px-7 sm:text-xl'
