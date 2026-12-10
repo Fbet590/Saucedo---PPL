@@ -50,7 +50,7 @@ export const TIERS: Tier[] = [
     price: '$12,000',
     priceNumber: 12000,
     impliedBudget: '$12,000 - $15,000',
-    options: 'Everything in Basic, Pergola OR outdoor kitchen, 500 sq ft of hardscape',
+    options: `${STARTER_OPTIONS}, Pergola OR outdoor kitchen, 500 sq ft of hardscape`,
     featured: true,
   },
   {
@@ -202,23 +202,19 @@ export type LeadMeta = {
   packageLabel: string
   impliedBudget: string
   options: string
-  // GHL `projectDetails` custom field; only built when the Multiple Bids answer is passed in
-  projectDetails?: string
+  // GHL `projectDetails` custom field. The Multiple Bids answer is NOT part of it; it goes
+  // to GHL separately as the top-level `multipleBids` field.
+  projectDetails: string
   value?: number
 }
 
-function buildProjectDetails(budget: string, options: string, multipleBids?: BidsOption) {
-  if (!multipleBids) return undefined
-  return [`Budget: ${budget}`, `Options: ${options}`, `Multiple Bids: ${multipleBids}`].join('\n')
+function buildProjectDetails(budget: string, options: string) {
+  return [`Budget: ${budget}`, `Options: ${options}`].join('\n')
 }
 
 // Single source of truth for the offer / package / budget / options attached to every lead,
 // used for the pinned form header, the Pixel event, and the server-side webhook payload.
-export function resolveLeadMeta(
-  variantId: VariantId,
-  tierId?: TierId | null,
-  multipleBids?: BidsOption,
-): LeadMeta {
+export function resolveLeadMeta(variantId: VariantId, tierId?: TierId | null): LeadMeta {
   const v = VARIANTS[variantId]
   if (variantId === 'c') {
     const tier = findTier(tierId) ?? TIERS[0]
@@ -227,7 +223,7 @@ export function resolveLeadMeta(
       packageLabel: `${tier.price} ${tier.name}`,
       impliedBudget: tier.impliedBudget,
       options: tier.options,
-      projectDetails: buildProjectDetails(tier.impliedBudget, tier.options, multipleBids),
+      projectDetails: buildProjectDetails(tier.impliedBudget, tier.options),
       value: tier.priceNumber,
     }
   }
@@ -236,7 +232,7 @@ export function resolveLeadMeta(
     packageLabel: v.packageLabel,
     impliedBudget: v.impliedBudget,
     options: STARTER_OPTIONS,
-    projectDetails: buildProjectDetails(v.impliedBudget, STARTER_OPTIONS, multipleBids),
+    projectDetails: buildProjectDetails(v.impliedBudget, STARTER_OPTIONS),
     value: v.value,
   }
 }

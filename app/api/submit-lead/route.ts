@@ -54,7 +54,7 @@ export async function POST(req: Request) {
   // Offer and implied budget are derived on the server from the variant (and tier for C),
   // so the form never has to ask for a budget and clients cannot spoof it.
   const tier = variant === 'c' ? findTier(str('tier')) : undefined
-  const meta = resolveLeadMeta(variant, tier?.id, multipleBids)
+  const meta = resolveLeadMeta(variant, tier?.id)
 
   // Both camelCase and snake_case keys are sent: the Perez-style GHL workflow reads
   // full_name / first_name / last_name, and the existing keys stay for anything else.
