@@ -18,9 +18,9 @@ const bricolage = Bricolage_Grotesque({
 })
 
 export const metadata: Metadata = {
-  title: "Saucedo's Landscape | West Valley's Premier Backyard Transformations",
+  title: 'Phoenix Backyard Remodels | Flat-Rate Packages Since 2000',
   description:
-    "Arizona's West Valley landscaping company with 15+ years of experience. Artificial turf, travertine, outdoor kitchens, and complete yard renovations. Get a free in-home estimate.",
+    'Phoenix, AZ backyard remodels since 2000. Turf, pavers, drip irrigation, pergolas, outdoor kitchens and fire features. 0% down financing up to 12 months. Get your price in 60 seconds.',
   generator: 'v0.app',
 }
 

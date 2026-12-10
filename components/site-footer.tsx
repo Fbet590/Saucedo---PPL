@@ -1,20 +1,13 @@
-
-
-const LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Packages', href: '#packages' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'Service Areas', href: '#areas' },
-]
-
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-secondary/40 px-4 py-0">
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col items-center justify-between gap-4 text-sm text-muted-foreground sm:flex-row">
+    <footer className="border-t border-border bg-secondary/40 px-4 py-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 text-center text-sm text-muted-foreground">
+        <p className="text-balance font-display text-lg font-semibold text-foreground/80">
+          {"We'll confirm within 24 hours. No pressure, no hard sell."}
+        </p>
+        <div className="flex flex-col items-center justify-between gap-2 sm:w-full sm:flex-row">
           <p>&copy; {new Date().getFullYear()} Saucedo&apos;s Landscape LLC. All Rights Reserved.</p>
-          <p>West Valley&apos;s Top Landscaping Company</p>
+          <p>Phoenix Valley backyard remodels since 2000</p>
         </div>
       </div>
     </footer>
