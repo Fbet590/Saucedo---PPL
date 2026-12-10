@@ -45,10 +45,3 @@ export function getEmailError(v: string) {
   }
   return ''
 }
-
-export function getZipError(v: string) {
-  const t = v.trim()
-  if (!t) return REQUIRED
-  if (!/^\d{5}$/.test(t)) return 'Please enter a valid 5-digit zip code'
-  return ''
-}
