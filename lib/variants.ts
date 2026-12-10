@@ -14,7 +14,6 @@ export type Tier = {
   price: string
   priceNumber: number
   impliedBudget: string
-  features: string[]
   featured: boolean
 }
 
@@ -25,12 +24,6 @@ export const TIERS: Tier[] = [
     price: '$7,000',
     priceNumber: 7000,
     impliedBudget: '$7,000 - $10,000',
-    features: [
-      '300 sq ft of 104oz turf',
-      '300 sq ft of Phoenix pavers',
-      '10 tons of gravel',
-      '10 five-gallon plants',
-    ],
     featured: false,
   },
   {
@@ -39,11 +32,6 @@ export const TIERS: Tier[] = [
     price: '$12,000',
     priceNumber: 12000,
     impliedBudget: '$12,000 - $15,000',
-    features: [
-      'Everything in Basic',
-      'Pergola OR outdoor kitchen',
-      '500 sq ft of hardscape',
-    ],
     featured: true,
   },
   {
@@ -52,13 +40,6 @@ export const TIERS: Tier[] = [
     price: '$18,000',
     priceNumber: 18000,
     impliedBudget: '$18,000 - $25,000',
-    features: [
-      'Full backyard build',
-      'Bigger hardscape area',
-      'Fire feature',
-      'Landscape lighting',
-      'More plants',
-    ],
     featured: false,
   },
 ]
