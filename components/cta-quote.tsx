@@ -32,7 +32,7 @@ export function CtaQuote({ ctaLabel }: { ctaLabel: string }) {
                   <RevealWords text="you've been picturing?" delay={0.12} />
                 </span>
               </h2>
-              <HeadingAccent align="start" lime={false} />
+              <HeadingAccent align="start" lime={false} baby={false} />
               <span className="relative inline-flex">
                 <span
                   aria-hidden
