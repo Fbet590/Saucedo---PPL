@@ -58,7 +58,6 @@ type TextFieldProps = {
   value: string
   error: string
   type: string
-  autoComplete: string
   inputMode?: 'text' | 'tel' | 'email' | 'numeric'
   placeholder: string
   maxLength?: number
@@ -74,7 +73,6 @@ function TextField({
   value,
   error,
   type,
-  autoComplete,
   inputMode,
   placeholder,
   maxLength,
@@ -94,7 +92,8 @@ function TextField({
         name={id}
         type={type}
         inputMode={inputMode}
-        autoComplete={autoComplete}
+        autoComplete="off"
+        data-lpignore="true"
         placeholder={placeholder}
         maxLength={maxLength}
         value={value}
@@ -280,7 +279,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
           </div>
         )}
 
-        <form noValidate onSubmit={(e) => e.preventDefault()}>
+        <form noValidate autoComplete="off" onSubmit={(e) => e.preventDefault()}>
           <AnimatePresence mode="wait" custom={dir}>
             {step === 1 && (
               <motion.div
@@ -301,7 +300,6 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                     id="name"
                     label="Full name"
                     type="text"
-                    autoComplete="name"
                     placeholder="Jane Doe"
                     value={values.name}
                     error={showError('name')}
@@ -314,7 +312,6 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                     label="Phone number"
                     type="tel"
                     inputMode="tel"
-                    autoComplete="tel"
                     placeholder="(602) 555-0100"
                     value={values.phone}
                     error={showError('phone')}
@@ -326,7 +323,6 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                     label="Email address"
                     type="email"
                     inputMode="email"
-                    autoComplete="email"
                     placeholder="jane@email.com"
                     value={values.email}
                     error={showError('email')}
