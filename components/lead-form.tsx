@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  BIDS_OPTIONS,
   TIERS,
   VARIANTS,
   resolveLeadMeta,
+  type BidsOption,
   type TierId,
   type VariantId,
 } from '@/lib/variants'
@@ -28,7 +30,7 @@ const SLIDE = {
 
 // 1 = contact info, 2 = multiple-bids question, 3 = success
 type Step = 1 | 2 | 3
-type BidsAnswer = 'Yes' | 'No' | ''
+type BidsAnswer = BidsOption | ''
 type Values = { name: string; phone: string; email: string; bids: BidsAnswer }
 type FieldKey = 'name' | 'phone' | 'email' | 'bids'
 
@@ -431,8 +433,8 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                   >
                     Prices can differ between companies. Comparing helps!
                   </p>
-                  <div role="radiogroup" aria-label="Open to quotes from other contractors" className="grid grid-cols-2 gap-3">
-                    {(['Yes', 'No'] as const).map((opt) => {
+                  <div role="radiogroup" aria-label="Open to quotes from other contractors" className="grid grid-cols-1 gap-3">
+                    {BIDS_OPTIONS.map((opt) => {
                       const selected = values.bids === opt
                       return (
                         <button
