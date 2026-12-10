@@ -167,10 +167,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
       line2: 'Get your second opinion.',
       compact: true,
       subhead: '$7,000 flat-rate backyard package.',
-      rotating: [
-        'Looking for a second bid? Compare your current quote to our fixed price.',
-        "Need that final bid to get your project going? We'll beat or match.",
-      ],
+      rotating: ["Need that final bid to get your project going? We'll beat or match."],
       trustLine: 'Over 1,000 backyards transformed since 2000. Compare before you commit.',
       cta: 'Get My Second Opinion',
     },
