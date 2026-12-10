@@ -21,6 +21,8 @@
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
+  --color-callout: var(--callout);
+  --color-callout-accent: var(--callout-accent);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -68,6 +70,8 @@
   --border: oklch(0.88 0.02 95);
   --input: oklch(0.88 0.02 95);
   --ring: oklch(0.46 0.1 152);
+  --callout: #fdf6e3;
+  --callout-accent: #c8901f;
   --chart-1: oklch(0.46 0.1 152);
   --chart-2: oklch(0.7 0.12 55);
   --chart-3: oklch(0.55 0.08 145);

@@ -371,6 +371,13 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                   <legend className="text-lg font-semibold text-foreground">
                     Would you like more than one bid for this project? 🙌
                   </legend>
+                  <p
+                    role="note"
+                    className="rounded-xl border-l-4 border-callout-accent bg-callout px-4 py-3.5 text-base leading-relaxed text-foreground/80"
+                  >
+                    Prices can differ between companies. Comparing helps you find the best fit for
+                    your budget.
+                  </p>
                   <div role="radiogroup" aria-label="Open to quotes from other contractors" className="grid grid-cols-2 gap-3">
                     {(['Yes', 'No'] as const).map((opt) => {
                       const selected = values.bids === opt
@@ -401,10 +408,6 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                       {REQUIRED}
                     </p>
                   )}
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    By checking Yes, you agree we may share your project with other licensed
-                    contractors in our network for additional quotes.
-                  </p>
                 </fieldset>
 
                 {/* Honeypot: hidden from people and assistive tech; bots fill it */}
