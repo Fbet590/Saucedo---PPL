@@ -5,6 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 /* Styles that apply only inside the Variant C landing page */
 @custom-variant variant-c (&:where([data-variant='c'] *));
+/* Styles that apply only inside the Variant A landing page (lime accent layer) */
+@custom-variant variant-a (&:where([data-variant='a'] *));
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -29,6 +31,9 @@
   --color-orange: var(--orange);
   --color-orange-hover: var(--orange-hover);
   --color-orange-tint: var(--orange-tint);
+  --color-lime: var(--lime);
+  --color-lime-hover: var(--lime-hover);
+  --color-lime-ink: var(--lime-ink);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -82,6 +87,9 @@
   --orange: #f57c00;
   --orange-hover: #e65100;
   --orange-tint: #ffe0b2;
+  --lime: #76ff03;
+  --lime-hover: #64dd17;
+  --lime-ink: #132419;
   --chart-1: oklch(0.46 0.1 152);
   --chart-2: oklch(0.7 0.12 55);
   --chart-3: oklch(0.55 0.08 145);
@@ -266,9 +274,43 @@ html.lenis body {
   animation: cta-glow 2.6s ease-in-out infinite;
 }
 
+/* Variant A: soft lime halo around a button. Only the halo animates, never the button. */
+@keyframes lime-glow {
+  0%,
+  100% {
+    opacity: calc(0.18 * var(--glow-strength));
+    transform: scale(1);
+  }
+  50% {
+    opacity: calc(0.42 * var(--glow-strength));
+    transform: scale(1.05);
+  }
+}
+.animate-lime-glow {
+  --glow-strength: 1;
+  animation: lime-glow 2.8s ease-in-out infinite;
+}
+/* Dial the glow down 20% on small screens */
+@media (max-width: 639px) {
+  .animate-lime-glow {
+    --glow-strength: 0.8;
+  }
+}
+
+/* Variant A: thin lime hairline between trust strip items (2 columns on mobile, 4 on desktop) */
+[data-variant='a'] .trust-item:nth-child(even) {
+  border-left: 2px solid rgb(118 255 3 / 0.5);
+}
+@media (min-width: 768px) {
+  [data-variant='a'] .trust-item:nth-child(3) {
+    border-left: 2px solid rgb(118 255 3 / 0.5);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-floaty,
+  .animate-lime-glow,
   .animate-cta-glow {
     animation: none;
   }

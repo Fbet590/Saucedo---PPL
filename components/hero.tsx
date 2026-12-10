@@ -7,10 +7,13 @@ import { RevealWords } from '@/components/reveal'
 import { VARIANTS, type VariantId } from '@/lib/variants'
 
 // About 15% larger than the headline size at each breakpoint, so a single word stands out.
-const LARGE_WORD_SIZE = 'text-[41px] min-[400px]:text-[55px] sm:text-[69px] md:text-[83px]'
+const LARGE_WORD_SIZE = 'text-[60px]'
 
 const DEFAULT_CTA =
   'group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 py-4 text-lg font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-95 sm:px-7 sm:text-xl'
+
+// Variant A: same green button with near-white text
+const LIME_CTA = DEFAULT_CTA.replace('text-primary-foreground', 'text-[#fcfcfc]')
 
 // Variant C: solid orange, lifts and darkens on hover
 const ORANGE_CTA =
@@ -49,6 +52,13 @@ export function Hero({ variantId }: { variantId: VariantId }) {
     : 'text-4xl min-[400px]:text-5xl sm:text-6xl md:text-7xl'
 
   const isOrange = variantId === 'c'
+  const isLime = variantId === 'a'
+  const keyWord = hero.line2.split(' ').pop() ?? ''
+  const priceUnderline = isOrange
+    ? `${size} underline decoration-orange decoration-[3px] underline-offset-[10px]`
+    : isLime
+      ? `${size} underline decoration-lime decoration-4 underline-offset-[10px]`
+      : null
 
   function scrollToForm(e: React.MouseEvent) {
     e.preventDefault()
@@ -65,11 +75,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
               text={hero.line2}
               delay={0.18}
               wordClassName={size}
-              wordClassNames={
-                isOrange
-                  ? { 'Price.': `${size} underline decoration-orange decoration-[3px] underline-offset-[10px]` }
-                  : undefined
-              }
+              wordClassNames={priceUnderline ? { [keyWord]: priceUnderline } : undefined}
             />
           </span>
         </h1>
@@ -108,7 +114,13 @@ export function Hero({ variantId }: { variantId: VariantId }) {
                 className="animate-cta-glow pointer-events-none absolute -inset-1.5 rounded-[18px] bg-orange blur-xl"
               />
             )}
-            <a href="#pkg-form" onClick={scrollToForm} className={isOrange ? ORANGE_CTA : DEFAULT_CTA}>
+            {isLime && (
+              <span
+                aria-hidden
+                className="animate-lime-glow pointer-events-none absolute -inset-1.5 rounded-full bg-lime blur-xl"
+              />
+            )}
+            <a href="#pkg-form" onClick={scrollToForm} className={isOrange ? ORANGE_CTA : isLime ? LIME_CTA : DEFAULT_CTA}>
               {hero.cta}
               <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </a>

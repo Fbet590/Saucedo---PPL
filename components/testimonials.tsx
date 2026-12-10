@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { Reveal, RevealWords } from '@/components/reveal'
 import { HeadingAccent } from '@/components/heading-accent'
@@ -90,13 +90,29 @@ const REVIEWS = [
 
 export function Testimonials() {
   const track = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+
+  function cardStep(el: HTMLDivElement) {
+    const card = el.querySelector('figure')
+    return (card?.getBoundingClientRect().width ?? 320) + 24
+  }
 
   function scrollByCard(direction: 1 | -1) {
     const el = track.current
     if (!el) return
-    const card = el.querySelector('figure')
-    const step = (card?.getBoundingClientRect().width ?? 320) + 24
-    el.scrollBy({ left: direction * step, behavior: 'smooth' })
+    el.scrollBy({ left: direction * cardStep(el), behavior: 'smooth' })
+  }
+
+  function scrollToCard(index: number) {
+    const el = track.current
+    if (!el) return
+    el.scrollTo({ left: index * cardStep(el), behavior: 'smooth' })
+  }
+
+  function updateActive() {
+    const el = track.current
+    if (!el) return
+    setActive(Math.min(REVIEWS.length - 1, Math.round(el.scrollLeft / cardStep(el))))
   }
 
   return (
@@ -145,6 +161,7 @@ export function Testimonials() {
 
         <div
           ref={track}
+          onScroll={updateActive}
           tabIndex={0}
           role="region"
           aria-label="Google reviews"
@@ -170,6 +187,24 @@ export function Testimonials() {
                 </p>
               </figcaption>
             </figure>
+          ))}
+        </div>
+
+        {/* Position dots are shown on Variant A only */}
+        <div role="group" aria-label="Choose a review" className="mt-6 hidden justify-center gap-2 variant-a:flex">
+          {REVIEWS.map((r, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => scrollToCard(i)}
+              aria-label={`Go to review ${i + 1} of ${REVIEWS.length}`}
+              aria-current={i === active}
+              className={`h-2.5 rounded-full transition-all duration-300 ${
+                i === active
+                  ? 'w-6 bg-lime shadow-[0_0_0_1px_rgb(19_36_25/0.35)]'
+                  : 'w-2.5 bg-muted-foreground/30 hover:bg-lime-hover'
+              }`}
+            />
           ))}
         </div>
       </div>
