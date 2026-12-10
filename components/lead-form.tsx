@@ -352,10 +352,6 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                 transition={SLIDE.transition}
                 className="relative flex flex-col gap-2"
               >
-                <h3 className="font-display text-2xl font-bold leading-tight text-foreground">
-                  Almost done!
-                </h3>
-
                 {variant.showFlatRateBadge && (
                   <p className="inline-flex w-fit items-center gap-2 rounded-full bg-accent/25 px-3.5 py-1.5 text-sm font-semibold text-accent-foreground">
                     <Check className="h-4 w-4 text-primary" aria-hidden />
@@ -364,15 +360,14 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                 )}
 
                 <fieldset className="flex flex-col gap-4.25">
-                  <legend className="pb-4 text-lg font-semibold text-foreground">
+                  <legend className="pb-4 text-2xl font-bold leading-[1.4] text-foreground">
                     Would you like more than one bid for this project? 🙌
                   </legend>
                   <p
                     role="note"
-                    className="rounded-xl border-l-4 border-callout-accent bg-callout px-4 pb-3.5 pt-2.75 text-base leading-relaxed text-foreground/80"
+                    className="rounded-xl border-l-4 border-callout-accent bg-callout px-4 pb-3.5 pt-2.75 text-base font-medium leading-relaxed text-foreground/80"
                   >
-                    Prices can differ between companies. Comparing helps you find the best fit for
-                    your budget.
+                    Prices can differ between companies. Comparing helps!
                   </p>
                   <div role="radiogroup" aria-label="Open to quotes from other contractors" className="grid grid-cols-2 gap-3">
                     {(['Yes', 'No'] as const).map((opt) => {
