@@ -78,7 +78,7 @@ export type VariantConfig = {
   mode: 'summary' | 'tiers' | 'none'
   sectionCta?: string
   summary?: { name: string; price: string; note?: string }
-  pinned: { label: string; title: string; price?: string }
+  pinned: { label: string; title: string; price?: string; titleSize?: string }
   offer: string
   packageLabel: string
   impliedBudget: string
@@ -115,16 +115,17 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
       line1: 'Need a third Quote?',
       line2: 'Get our Price.',
       subhead: 'Backyard packages starting at $7,000.',
-      cta: 'Get My Package Price',
+      cta: 'Get My Price',
     },
     section: { eyebrow: 'Starting at $7,000', title: 'Start with a solid base.', accent: 'Customize from there.' },
+    sectionCta: 'Get My Package Price',
     mode: 'summary',
     summary: {
       name: '$7K Starter Package',
       price: 'From $7,000',
       note: 'Need more? We customize — turf, pavers, pergolas, outdoor kitchens, fire features',
     },
-    pinned: { label: 'Your package', title: 'Custom backyard package — from $7,000' },
+    pinned: { label: '', title: 'Have us reach out to you!', titleSize: 'text-2xl' },
     offer: 'Starting at $7,000',
     packageLabel: 'Custom backyard package — from $7,000',
     impliedBudget: '$7,000 - $10,000',

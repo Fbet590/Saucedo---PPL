@@ -257,7 +257,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
               </p>
             )}
             {pinnedTitle && (
-              <p className="mt-0.5 text-balance font-display text-xl font-extrabold leading-tight text-primary-foreground">
+              <p className={`mt-0.5 text-balance font-display ${variant.pinned.titleSize ?? 'text-xl'} font-extrabold leading-tight text-primary-foreground`}>
                 {pinnedTitle}
               </p>
             )}
