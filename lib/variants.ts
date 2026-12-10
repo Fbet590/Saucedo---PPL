@@ -8,12 +8,17 @@ export const STARTER_FEATURES = [
   '10 five-gallon plants',
 ]
 
+// Sent to GHL as the "Options" line of projectDetails for every $7K-tier package
+export const STARTER_OPTIONS = 'Turf, Pavers, Decorative Rock, Plants'
+
 export type Tier = {
   id: TierId
   name: string
   price: string
   priceNumber: number
   impliedBudget: string
+  // Comma-separated inclusions for the GHL "Options" line (not shown on the page)
+  options: string
   featured: boolean
 }
 
@@ -24,6 +29,7 @@ export const TIERS: Tier[] = [
     price: '$7,000',
     priceNumber: 7000,
     impliedBudget: '$7,000 - $10,000',
+    options: STARTER_OPTIONS,
     featured: false,
   },
   {
@@ -32,6 +38,7 @@ export const TIERS: Tier[] = [
     price: '$12,000',
     priceNumber: 12000,
     impliedBudget: '$12,000 - $15,000',
+    options: 'Everything in Basic, Pergola OR outdoor kitchen, 500 sq ft of hardscape',
     featured: true,
   },
   {
@@ -39,7 +46,8 @@ export const TIERS: Tier[] = [
     name: 'Premium',
     price: '$18,000',
     priceNumber: 18000,
-    impliedBudget: '$18,000 - $25,000',
+    impliedBudget: '$18,000 - $20,000',
+    options: 'Full backyard build, Bigger hardscape area, Fire feature, Landscape lighting, More plants',
     featured: false,
   },
 ]
@@ -148,7 +156,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     pinned: { label: '', title: 'Your Details' },
     offer: 'No Price - Custom Quote',
     packageLabel: 'Custom Backyard Quote',
-    impliedBudget: 'Custom — awaiting consultation',
+    impliedBudget: '$7,000 - $10,000',
   },
   e: {
     id: 'e',
@@ -181,12 +189,24 @@ export type LeadMeta = {
   offer: string
   packageLabel: string
   impliedBudget: string
+  options: string
+  // GHL `projectDetails` custom field; only built when the Multiple Bids answer is passed in
+  projectDetails?: string
   value?: number
 }
 
-// Single source of truth for the offer / package / implied budget attached to every lead,
+function buildProjectDetails(budget: string, options: string, multipleBids?: 'Yes' | 'No') {
+  if (!multipleBids) return undefined
+  return [`Budget: ${budget}`, `Options: ${options}`, `Multiple Bids: ${multipleBids}`].join('\n')
+}
+
+// Single source of truth for the offer / package / budget / options attached to every lead,
 // used for the pinned form header, the Pixel event, and the server-side webhook payload.
-export function resolveLeadMeta(variantId: VariantId, tierId?: TierId | null): LeadMeta {
+export function resolveLeadMeta(
+  variantId: VariantId,
+  tierId?: TierId | null,
+  multipleBids?: 'Yes' | 'No',
+): LeadMeta {
   const v = VARIANTS[variantId]
   if (variantId === 'c') {
     const tier = findTier(tierId) ?? TIERS[0]
@@ -194,6 +214,8 @@ export function resolveLeadMeta(variantId: VariantId, tierId?: TierId | null): L
       offer: `${v.offer} - ${tier.name} (${tier.price})`,
       packageLabel: `${tier.price} ${tier.name}`,
       impliedBudget: tier.impliedBudget,
+      options: tier.options,
+      projectDetails: buildProjectDetails(tier.impliedBudget, tier.options, multipleBids),
       value: tier.priceNumber,
     }
   }
@@ -201,6 +223,8 @@ export function resolveLeadMeta(variantId: VariantId, tierId?: TierId | null): L
     offer: v.offer,
     packageLabel: v.packageLabel,
     impliedBudget: v.impliedBudget,
+    options: STARTER_OPTIONS,
+    projectDetails: buildProjectDetails(v.impliedBudget, STARTER_OPTIONS, multipleBids),
     value: v.value,
   }
 }

@@ -54,7 +54,7 @@ export async function POST(req: Request) {
   // Offer and implied budget are derived on the server from the variant (and tier for C),
   // so the form never has to ask for a budget and clients cannot spoof it.
   const tier = variant === 'c' ? findTier(str('tier')) : undefined
-  const meta = resolveLeadMeta(variant, tier?.id)
+  const meta = resolveLeadMeta(variant, tier?.id, multipleBids)
 
   const payload = {
     name,
@@ -65,11 +65,7 @@ export async function POST(req: Request) {
     offer: meta.offer,
     variant,
     impliedBudget: meta.impliedBudget,
-    projectDetails: [
-      `Package: ${meta.packageLabel}`,
-      `Budget: ${meta.impliedBudget}`,
-      `Multiple Bids: ${multipleBids}`,
-    ].join('\n'),
+    projectDetails: meta.projectDetails,
   }
 
   const results = await Promise.allSettled(
