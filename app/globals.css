@@ -3,6 +3,8 @@
 @import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
+/* Styles that apply only inside the Variant C landing page */
+@custom-variant variant-c (&:where([data-variant='c'] *));
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -24,6 +26,9 @@
   --color-callout: var(--callout);
   --color-callout-accent: var(--callout-accent);
   --color-ink: var(--ink);
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-orange-tint: var(--orange-tint);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -74,6 +79,9 @@
   --callout: #fdf6e3;
   --callout-accent: #c8901f;
   --ink: #000000;
+  --orange: #f57c00;
+  --orange-hover: #e65100;
+  --orange-tint: #ffe0b2;
   --chart-1: oklch(0.46 0.1 152);
   --chart-2: oklch(0.7 0.12 55);
   --chart-3: oklch(0.55 0.08 145);
@@ -88,6 +96,12 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Variant C: orange replaces the accent (stars, badges, icons, closing CTA) */
+[data-variant='c'] {
+  --accent: var(--orange);
+  --accent-foreground: #ffffff;
 }
 
 .dark {
@@ -236,9 +250,26 @@ html.lenis body {
   animation: floaty 9s ease-in-out infinite;
 }
 
+/* Soft halo behind the hero CTA; the only looping animation on Variant C */
+@keyframes cta-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}
+.animate-cta-glow {
+  animation: cta-glow 2.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-floaty {
+  .animate-floaty,
+  .animate-cta-glow {
     animation: none;
   }
 }

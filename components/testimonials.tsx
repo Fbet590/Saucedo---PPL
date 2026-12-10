@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { Reveal, RevealWords } from '@/components/reveal'
+import { HeadingAccent } from '@/components/heading-accent'
 
 const REVIEWS = [
   {
@@ -119,6 +120,7 @@ export function Testimonials() {
                 <RevealWords text="clients say." delay={0.12} />
               </span>
             </h2>
+            <HeadingAccent align="responsive" />
           </div>
 
           <div className="flex gap-2">
@@ -126,7 +128,7 @@ export function Testimonials() {
               type="button"
               onClick={() => scrollByCard(-1)}
               aria-label="Previous reviews"
-              className="grid h-12 w-12 place-items-center rounded-full border border-border bg-card transition-colors hover:bg-secondary"
+              className="grid h-12 w-12 place-items-center rounded-full border border-border bg-card transition-colors hover:bg-secondary variant-c:border-orange variant-c:text-orange-hover"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden />
             </button>
@@ -134,7 +136,7 @@ export function Testimonials() {
               type="button"
               onClick={() => scrollByCard(1)}
               aria-label="Next reviews"
-              className="grid h-12 w-12 place-items-center rounded-full border border-border bg-card transition-colors hover:bg-secondary"
+              className="grid h-12 w-12 place-items-center rounded-full border border-border bg-card transition-colors hover:bg-secondary variant-c:border-orange variant-c:text-orange-hover"
             >
               <ChevronRight className="h-5 w-5" aria-hidden />
             </button>

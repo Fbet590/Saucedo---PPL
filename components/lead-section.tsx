@@ -4,8 +4,9 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check } from 'lucide-react'
 import { Reveal, RevealWords } from '@/components/reveal'
+import { HeadingAccent } from '@/components/heading-accent'
 import { LeadForm } from '@/components/lead-form'
-import { TierAccordion } from '@/components/tier-accordion'
+import { TierSelect } from '@/components/tier-select'
 import { STARTER_FEATURES, VARIANTS, type TierId, type VariantId } from '@/lib/variants'
 
 // Per-line text colours for the starter package features, in STARTER_FEATURES order.
@@ -82,6 +83,7 @@ export function LeadSection({ variantId }: { variantId: VariantId }) {
               <RevealWords text={variant.section.accent} delay={0.12} />
             </span>
           </h2>
+          <HeadingAccent />
         </div>
 
         <div id="pkg-form" className="mt-10 scroll-mt-6 sm:mt-14 sm:scroll-mt-10">
@@ -95,7 +97,7 @@ export function LeadSection({ variantId }: { variantId: VariantId }) {
                   exit={{ opacity: 0, y: -16 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <TierAccordion onSelect={selectTier} />
+                  <TierSelect onSelect={selectTier} />
                 </motion.div>
               ) : (
                 <motion.div

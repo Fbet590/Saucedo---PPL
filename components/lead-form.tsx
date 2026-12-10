@@ -170,6 +170,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
   const pinnedTitle = variantId === 'c' ? `${tier?.name ?? ''} Package` : variant.pinned.title
   const pinnedPrice = variantId === 'c' ? tier?.price : variant.pinned.price
   const showHeader = Boolean(variant.pinned.label || pinnedTitle || pinnedPrice)
+  const isOrange = variantId === 'c'
 
   const errors = (key: FieldKey) => fieldError(key, values)
   const showError = (key: FieldKey) => (touched[key] ? errors(key) : '')
@@ -276,7 +277,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
             {[1, 2].map((s) => (
               <div
                 key={s}
-                className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${step >= s ? 'bg-primary' : 'bg-border'}`}
+                className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${step >= s ? (isOrange ? 'bg-orange' : 'bg-primary') : 'bg-border'}`}
               />
             ))}
             <span className="ml-2 shrink-0 text-xs font-semibold text-muted-foreground">
@@ -421,6 +422,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                   disabled={!stepValid(2) || submitting}
                   onNext={handleSubmit}
                   hideArrow={submitting}
+                  tone={isOrange ? 'orange' : 'default'}
                 />
               </motion.div>
             )}
@@ -458,10 +460,18 @@ type NavButtonsProps = {
   nextLabel: string
   disabled: boolean
   hideArrow?: boolean
+  tone?: 'default' | 'orange'
   onNext: () => void
 }
 
-function NavButtons({ backLabel, onBack, nextLabel, disabled, hideArrow, onNext }: NavButtonsProps) {
+const PRIMARY_BUTTON =
+  'group inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.02] active:scale-95 disabled:pointer-events-none disabled:opacity-40 sm:px-6'
+
+// Same look and hover behavior as the Variant C hero button
+const ORANGE_BUTTON =
+  'group inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[12px] bg-orange px-4 py-4 text-lg font-bold text-accent-foreground shadow-[0_6px_18px_-4px_rgb(245_124_0/0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-hover hover:shadow-[0_14px_30px_-6px_rgb(230_81_0/0.6)] active:translate-y-0 active:scale-95 disabled:pointer-events-none disabled:opacity-40 sm:px-6'
+
+function NavButtons({ backLabel, onBack, nextLabel, disabled, hideArrow, tone = 'default', onNext }: NavButtonsProps) {
   return (
     <div className="flex gap-2 sm:gap-3">
       {onBack && (
@@ -478,7 +488,7 @@ function NavButtons({ backLabel, onBack, nextLabel, disabled, hideArrow, onNext 
         type="button"
         onClick={onNext}
         disabled={disabled}
-        className="group inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.02] active:scale-95 disabled:pointer-events-none disabled:opacity-40 sm:px-6"
+        className={tone === 'orange' ? ORANGE_BUTTON : PRIMARY_BUTTON}
       >
         {nextLabel}
         {!hideArrow && (

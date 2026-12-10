@@ -2,6 +2,7 @@
 
 import { MapPin } from 'lucide-react'
 import { Reveal, RevealWords } from '@/components/reveal'
+import { HeadingAccent } from '@/components/heading-accent'
 
 const AREAS = [
   'Phoenix',
@@ -30,6 +31,7 @@ export function ServiceAreas() {
               <RevealWords text="the Phoenix Valley." delay={0.12} wordClassName="text-4xl" />
             </span>
           </h2>
+          <HeadingAccent />
         </div>
 
         <div className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-3">

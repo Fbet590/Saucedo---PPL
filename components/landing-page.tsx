@@ -12,7 +12,7 @@ import { VARIANTS, type VariantId } from '@/lib/variants'
 export function LandingPage({ variant }: { variant: VariantId }) {
   const cta = VARIANTS[variant].sectionCta ?? VARIANTS[variant].hero.cta
   return (
-    <>
+    <div data-variant={variant}>
       <main>
         <Hero variantId={variant} />
         <TrustMarquee />
@@ -24,6 +24,6 @@ export function LandingPage({ variant }: { variant: VariantId }) {
         <CtaQuote ctaLabel={cta} />
       </main>
       <SiteFooter />
-    </>
+    </div>
   )
 }

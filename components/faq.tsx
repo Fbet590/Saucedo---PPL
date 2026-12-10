@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { Reveal, RevealWords } from '@/components/reveal'
+import { HeadingAccent } from '@/components/heading-accent'
 
 const FAQS = [
   {
@@ -40,6 +41,7 @@ export function Faq() {
               <RevealWords text="No surprises." delay={0.12} />
             </span>
           </h2>
+          <HeadingAccent />
         </div>
 
         <div className="mt-12 flex flex-col gap-3">
