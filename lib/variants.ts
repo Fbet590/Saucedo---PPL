@@ -70,6 +70,7 @@ export type VariantConfig = {
     line2: string
     compact?: boolean
     subhead: string
+    subheadSize?: string
     rotating?: string[]
     trustLine?: string
     cta: string
@@ -77,8 +78,14 @@ export type VariantConfig = {
   section: { eyebrow: string; title: string; accent: string; accentClassName?: string }
   mode: 'summary' | 'tiers' | 'none'
   sectionCta?: string
-  summary?: { name: string; price: string; note?: string }
-  pinned: { label: string; title: string; price?: string }
+  summary?: {
+    name: string
+    price?: string
+    note?: string
+    noteSize?: string
+    featureSize?: string
+  }
+  pinned: { label: string; title: string; price?: string; titleSize?: string }
   offer: string
   packageLabel: string
   impliedBudget: string
@@ -103,7 +110,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     sectionCta: 'Get My $7,000 Package',
     mode: 'summary',
     summary: { name: 'Flat-Rate Backyard Package', price: '$7,000' },
-    pinned: { label: 'Your package', title: '$7,000 package' },
+    pinned: { label: '', title: '' },
     offer: 'Locked $7K Flat-Rate Package',
     packageLabel: '$7,000 Flat-Rate Backyard Package',
     impliedBudget: '$7,000 - $10,000',
@@ -114,17 +121,20 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     hero: {
       line1: 'Need a third Quote?',
       line2: 'Get our Price.',
-      subhead: 'Backyard packages starting at $7,000.',
-      cta: 'Get My Package Price',
+      subhead: 'Fill out our form below!',
+      subheadSize: 'text-xl',
+      cta: 'Get My Price',
     },
-    section: { eyebrow: 'Starting at $7,000', title: 'Start with a solid base.', accent: 'Customize from there.' },
+    section: { eyebrow: '', title: 'Start with a solid base.', accent: 'Customize from there.' },
+    sectionCta: 'Get My Package Price',
     mode: 'summary',
     summary: {
       name: '$7K Starter Package',
-      price: 'From $7,000',
-      note: 'Need more? We customize — turf, pavers, pergolas, outdoor kitchens, fire features',
+      note: 'Need more? We can customize and add more!',
+      noteSize: 'text-xl',
+      featureSize: 'text-base',
     },
-    pinned: { label: 'Your package', title: 'Custom backyard package — from $7,000' },
+    pinned: { label: '', title: 'Have us reach out to you!', titleSize: 'text-2xl' },
     offer: 'Starting at $7,000',
     packageLabel: 'Custom backyard package — from $7,000',
     impliedBudget: '$7,000 - $10,000',
