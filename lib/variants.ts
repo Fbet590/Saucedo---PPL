@@ -74,7 +74,7 @@ export type VariantConfig = {
     trustLine?: string
     cta: string
   }
-  section: { eyebrow: string; title: string; accent: string }
+  section: { eyebrow: string; title: string; accent: string; accentClassName?: string }
   mode: 'summary' | 'tiers' | 'none'
   sectionCta?: string
   summary?: { name: string; price: string; note?: string }
@@ -95,7 +95,12 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
       subhead: '$7,000 Flat-Rate Backyard Package',
       cta: 'Get My Bid',
     },
-    section: { eyebrow: 'One flat price', title: 'Everything included.', accent: 'No surprises.' },
+    section: {
+      eyebrow: 'One flat price',
+      title: '',
+      accent: 'No surprises.',
+      accentClassName: 'text-ink',
+    },
     sectionCta: 'Get My $7,000 Package',
     mode: 'summary',
     summary: { name: 'Flat-Rate Backyard Package', price: '$7,000' },

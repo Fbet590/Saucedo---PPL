@@ -66,8 +66,12 @@ export function LeadSection({ variantId }: { variantId: VariantId }) {
             </p>
           </Reveal>
           <h2 className="font-display text-[clamp(2.25rem,6vw,4rem)] font-extrabold leading-[0.95] tracking-tight text-balance">
-            <RevealWords text={variant.section.title} />{' '}
-            <span className="text-primary">
+            {variant.section.title && (
+              <>
+                <RevealWords text={variant.section.title} />{' '}
+              </>
+            )}
+            <span className={variant.section.accentClassName ?? 'text-primary'}>
               <RevealWords text={variant.section.accent} delay={0.12} />
             </span>
           </h2>
