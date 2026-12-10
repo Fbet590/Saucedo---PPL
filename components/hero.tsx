@@ -15,7 +15,7 @@ function RotatingSubhead({ lines }: { lines: string[] }) {
   }, [lines.length])
 
   return (
-    <div className="flex min-h-[4.5rem] items-start justify-center sm:min-h-[3.5rem]" aria-live="polite">
+    <div className="flex min-h-21 items-start justify-center sm:min-h-[3.5rem]" aria-live="polite">
       <AnimatePresence mode="wait" initial={false}>
         <motion.p
           key={index}
