@@ -140,11 +140,11 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     id: 'd',
     hero: {
       line1: 'Your backyard,',
-      line2: 'reimagined.',
+      line2: 'RE-imagined.',
       subhead: 'Get your quote in 20 seconds.',
       cta: 'Get My Custom Quote',
     },
-    section: { eyebrow: 'Free custom quote', title: 'Tell us about your yard.', accent: "We'll do the rest." },
+    section: { eyebrow: 'Free custom quote', title: 'Tell us about your yard.', accent: "We'll do the rest!" },
     mode: 'none',
     pinned: { label: '', title: 'Your Details' },
     offer: 'No Price - Custom Quote',
