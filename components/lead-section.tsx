@@ -8,6 +8,9 @@ import { LeadForm } from '@/components/lead-form'
 import { TierAccordion } from '@/components/tier-accordion'
 import { STARTER_FEATURES, VARIANTS, type TierId, type VariantId } from '@/lib/variants'
 
+// Per-line text colours for the starter package features, in STARTER_FEATURES order.
+const STARTER_FEATURE_STYLES = ['text-[#ffffff]', 'text-[#fbfbfb]', 'text-[#f9f9f9]', 'text-[#f1f1f1]']
+
 function PackageSummary({ variantId }: { variantId: VariantId }) {
   const summary = VARIANTS[variantId].summary
   if (!summary) return null
@@ -22,12 +25,12 @@ function PackageSummary({ variantId }: { variantId: VariantId }) {
         </div>
         <div className="border-t border-primary-foreground/20 px-6 pb-6 pt-5">
           <ul className="flex flex-col gap-3">
-            {STARTER_FEATURES.map((f) => (
+            {STARTER_FEATURES.map((f, i) => (
               <li key={f} className="flex items-start gap-3 text-base">
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary-foreground/20">
                   <Check className="h-3.5 w-3.5 text-primary-foreground" aria-hidden />
                 </span>
-                <span className="text-primary-foreground/90">{f}</span>
+                <span className={`text-lg font-bold ${STARTER_FEATURE_STYLES[i]}`}>{f}</span>
               </li>
             ))}
           </ul>
@@ -66,8 +69,12 @@ export function LeadSection({ variantId }: { variantId: VariantId }) {
             </p>
           </Reveal>
           <h2 className="font-display text-[clamp(2.25rem,6vw,4rem)] font-extrabold leading-[0.95] tracking-tight text-balance">
-            <RevealWords text={variant.section.title} />{' '}
-            <span className="text-primary">
+            {variant.section.title && (
+              <>
+                <RevealWords text={variant.section.title} />{' '}
+              </>
+            )}
+            <span className={variant.section.accentClassName ?? 'text-primary'}>
               <RevealWords text={variant.section.accent} delay={0.12} />
             </span>
           </h2>

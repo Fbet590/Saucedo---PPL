@@ -74,15 +74,15 @@ export type VariantConfig = {
     trustLine?: string
     cta: string
   }
-  section: { eyebrow: string; title: string; accent: string }
+  section: { eyebrow: string; title: string; accent: string; accentClassName?: string }
   mode: 'summary' | 'tiers' | 'none'
+  sectionCta?: string
   summary?: { name: string; price: string; note?: string }
   pinned: { label: string; title: string; price?: string }
   offer: string
   packageLabel: string
   impliedBudget: string
   value?: number
-  showFlatRateBadge?: boolean
 }
 
 export const VARIANTS: Record<VariantId, VariantConfig> = {
@@ -91,10 +91,16 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     hero: {
       line1: 'Need a third Quote?',
       line2: 'Get our Price.',
-      subhead: '$7,000 Flat-Rate Backyard Package',
-      cta: 'Get My $7,000 Package',
+      subhead: 'Packages Below',
+      cta: 'Get My Bid',
     },
-    section: { eyebrow: 'One flat price', title: 'Everything included.', accent: 'No surprises.' },
+    section: {
+      eyebrow: 'less than 12 secs',
+      title: '',
+      accent: 'No surprises.',
+      accentClassName: 'text-ink',
+    },
+    sectionCta: 'Get My $7,000 Package',
     mode: 'summary',
     summary: { name: 'Flat-Rate Backyard Package', price: '$7,000' },
     pinned: { label: 'Your package', title: '$7,000 package' },
@@ -144,34 +150,32 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     hero: {
       line1: 'Your backyard,',
       line2: 'reimagined.',
-      subhead: 'Get a custom quote in 60 seconds.',
+      subhead: 'Get your quote in 20 seconds.',
       cta: 'Get My Custom Quote',
     },
     section: { eyebrow: 'Free custom quote', title: 'Tell us about your yard.', accent: "We'll do the rest." },
     mode: 'none',
-    pinned: { label: 'Your request', title: 'Custom Backyard Quote' },
+    pinned: { label: '', title: 'Your Details' },
     offer: 'No Price - Custom Quote',
     packageLabel: 'Custom Backyard Quote',
     impliedBudget: 'Custom — awaiting consultation',
-    showFlatRateBadge: true,
   },
   e: {
     id: 'e',
     hero: {
-      line1: 'Already got a landscaping bid?',
-      line2: 'Get your second opinion.',
+      line1: 'Already got a bid?',
+      line2: 'Get your last one with us!',
       compact: true,
-      subhead: '$7,000 flat-rate backyard package.',
+      subhead: '',
       rotating: [
-        'Looking for a second bid? Compare your current quote to our fixed price.',
-        "Need that final bid to get your project going? We'll beat or match.",
+        'Looking for a second bid?',
+        'Already shopping around? Get one more quote before you commit.',
+        'Checking up on pricing? Have us give you a bid!',
       ],
-      trustLine: 'Over 1,000 backyards transformed since 2000. Compare before you commit.',
       cta: 'Get My Second Opinion',
     },
     section: { eyebrow: 'Second opinion', title: 'Compare before', accent: 'you commit.' },
-    mode: 'summary',
-    summary: { name: 'Flat-Rate Backyard Package', price: '$7,000' },
+    mode: 'none',
     pinned: { label: 'Your request', title: 'Second-Opinion Quote' },
     offer: 'Second Opinion - $7,000 Flat-Rate',
     packageLabel: 'Second-Opinion Quote ($7,000 Flat-Rate Backyard Package)',
