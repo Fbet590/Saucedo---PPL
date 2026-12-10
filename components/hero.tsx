@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, MapPin } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { RevealWords } from '@/components/reveal'
 import { VARIANTS, type VariantId } from '@/lib/variants'
 
@@ -44,18 +44,8 @@ export function Hero({ variantId }: { variantId: VariantId }) {
   }
 
   return (
-    <section id="top" className="relative px-4 pt-12 sm:pt-20">
+    <section id="top" className="relative px-4 pt-25 sm:pt-20">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-1.5 text-sm font-medium shadow-sm backdrop-blur sm:text-base"
-        >
-          <MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden />
-          <span className="text-foreground/70">{hero.eyebrow}</span>
-        </motion.div>
-
         <h1 className="font-display font-extrabold leading-[0.95] tracking-tight text-balance">
           <RevealWords text={hero.line1} wordClassName={size} />
           <span className="block text-primary">

@@ -66,7 +66,6 @@ export const TIERS: Tier[] = [
 export type VariantConfig = {
   id: VariantId
   hero: {
-    eyebrow: string
     line1: string
     line2: string
     compact?: boolean
@@ -86,13 +85,10 @@ export type VariantConfig = {
   showFlatRateBadge?: boolean
 }
 
-const EYEBROW = 'Phoenix backyard remodels since 2000'
-
 export const VARIANTS: Record<VariantId, VariantConfig> = {
   a: {
     id: 'a',
     hero: {
-      eyebrow: EYEBROW,
       line1: 'Need a third Quote?',
       line2: 'Get our Price.',
       subhead: '$7,000 Flat-Rate Backyard Package',
@@ -110,7 +106,6 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
   b: {
     id: 'b',
     hero: {
-      eyebrow: EYEBROW,
       line1: 'Need a third Quote?',
       line2: 'Get our Price.',
       subhead: 'Backyard packages starting at $7,000.',
@@ -132,7 +127,6 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
   c: {
     id: 'c',
     hero: {
-      eyebrow: EYEBROW,
       line1: 'Need a third Quote?',
       line2: 'Get our Price.',
       subhead: '3 package tiers. Starting at $7,000.',
@@ -148,7 +142,6 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
   d: {
     id: 'd',
     hero: {
-      eyebrow: EYEBROW,
       line1: 'Your backyard,',
       line2: 'reimagined.',
       subhead: 'Get a custom quote in 60 seconds.',
@@ -165,7 +158,6 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
   e: {
     id: 'e',
     hero: {
-      eyebrow: EYEBROW,
       line1: 'Already got a landscaping bid?',
       line2: 'Get your second opinion.',
       compact: true,
