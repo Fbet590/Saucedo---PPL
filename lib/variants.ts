@@ -91,11 +91,11 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     hero: {
       line1: 'Need a third Quote?',
       line2: 'Get our Price.',
-      subhead: '$7,000 Backyard Package',
+      subhead: 'Packages Below',
       cta: 'Get My Bid',
     },
     section: {
-      eyebrow: 'One flat price',
+      eyebrow: 'less than 12 secs',
       title: '',
       accent: 'No surprises.',
       accentClassName: 'text-ink',
