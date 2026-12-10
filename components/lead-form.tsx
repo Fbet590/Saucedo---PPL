@@ -368,8 +368,8 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                 )}
 
                 <fieldset className="flex flex-col gap-3">
-                  <legend className="text-base font-semibold text-foreground">
-                    Open to receiving quotes from other pre-vetted contractors?
+                  <legend className="text-lg font-semibold text-foreground">
+                    Would you like more than one bid for this project? 🙌
                   </legend>
                   <div role="radiogroup" aria-label="Open to quotes from other contractors" className="grid grid-cols-2 gap-3">
                     {(['Yes', 'No'] as const).map((opt) => {
