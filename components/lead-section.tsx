@@ -65,11 +65,13 @@ export function LeadSection({ variantId }: { variantId: VariantId }) {
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <Reveal>
-            <p className="mb-3 text-base font-semibold uppercase tracking-[0.25em] text-primary sm:text-lg">
-              {variant.section.eyebrow}
-            </p>
-          </Reveal>
+          {variant.section.eyebrow && (
+            <Reveal>
+              <p className="mb-3 text-base font-semibold uppercase tracking-[0.25em] text-primary sm:text-lg">
+                {variant.section.eyebrow}
+              </p>
+            </Reveal>
+          )}
           <h2 className="font-display text-[clamp(2.25rem,6vw,4rem)] font-extrabold leading-[0.95] tracking-tight text-balance">
             {variant.section.title && (
               <>

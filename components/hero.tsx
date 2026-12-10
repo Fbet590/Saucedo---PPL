@@ -58,7 +58,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl text-balance font-display text-2xl font-bold leading-tight text-foreground sm:text-3xl"
+            className={`max-w-2xl text-balance font-display ${hero.subheadSize ?? 'text-2xl'} font-bold leading-tight text-foreground sm:text-3xl`}
           >
             {hero.subhead}
           </motion.p>

@@ -70,6 +70,7 @@ export type VariantConfig = {
     line2: string
     compact?: boolean
     subhead: string
+    subheadSize?: string
     rotating?: string[]
     trustLine?: string
     cta: string
@@ -120,10 +121,11 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     hero: {
       line1: 'Need a third Quote?',
       line2: 'Get our Price.',
-      subhead: 'Backyard packages starting at $7,000.',
+      subhead: 'Fill out our form below!',
+      subheadSize: 'text-xl',
       cta: 'Get My Price',
     },
-    section: { eyebrow: 'Starting at $7,000', title: 'Start with a solid base.', accent: 'Customize from there.' },
+    section: { eyebrow: '', title: 'Start with a solid base.', accent: 'Customize from there.' },
     sectionCta: 'Get My Package Price',
     mode: 'summary',
     summary: {
