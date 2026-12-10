@@ -53,14 +53,16 @@ export function Hero({ variantId }: { variantId: VariantId }) {
           </span>
         </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl text-balance font-display text-2xl font-bold leading-tight text-foreground sm:text-3xl"
-        >
-          {hero.subhead}
-        </motion.p>
+        {hero.subhead && (
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl text-balance font-display text-2xl font-bold leading-tight text-foreground sm:text-3xl"
+          >
+            {hero.subhead}
+          </motion.p>
+        )}
 
         {hero.rotating && (
           <motion.div
@@ -81,7 +83,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
           <a
             href="#pkg-form"
             onClick={scrollToForm}
-            className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-lg font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-95 sm:text-xl"
+            className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 py-4 text-lg font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-95 sm:px-7 sm:text-xl"
           >
             {hero.cta}
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
