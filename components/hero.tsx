@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Zap } from 'lucide-react'
 import { RevealWords } from '@/components/reveal'
 import { VARIANTS, type VariantId } from '@/lib/variants'
 
@@ -53,12 +53,15 @@ export function Hero({ variantId }: { variantId: VariantId }) {
 
   const isOrange = variantId === 'c'
   const isLime = variantId === 'a'
+  const isBlue = variantId === 'd'
   const keyWord = hero.line2.split(' ').pop() ?? ''
   const priceUnderline = isOrange
     ? `${size} underline decoration-orange decoration-[3px] underline-offset-[10px]`
     : isLime
       ? `${size} underline decoration-lime decoration-4 underline-offset-[10px]`
-      : null
+      : isBlue
+        ? `${size} underline decoration-baby decoration-4 underline-offset-[10px]`
+        : null
 
   function scrollToForm(e: React.MouseEvent) {
     e.preventDefault()
@@ -119,6 +122,18 @@ export function Hero({ variantId }: { variantId: VariantId }) {
                 aria-hidden
                 className="animate-lime-glow pointer-events-none absolute -inset-1.5 rounded-full bg-lime blur-xl"
               />
+            )}
+            {isBlue && (
+              <>
+                <span
+                  aria-hidden
+                  className="animate-baby-glow pointer-events-none absolute -inset-1.5 rounded-full bg-baby blur-xl"
+                />
+                <span className="absolute -right-2 -top-3.5 z-10 inline-flex rotate-6 items-center gap-1 rounded-md bg-baby px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md sm:-right-3 sm:px-2.5 sm:py-1 sm:text-xs">
+                  <Zap className="h-3 w-3 fill-current" aria-hidden />
+                  20 sec
+                </span>
+              </>
             )}
             <a href="#pkg-form" onClick={scrollToForm} className={isOrange ? ORANGE_CTA : isLime ? LIME_CTA : DEFAULT_CTA}>
               {hero.cta}

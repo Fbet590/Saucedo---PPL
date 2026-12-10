@@ -80,7 +80,14 @@ export function LeadSection({ variantId }: { variantId: VariantId }) {
         <div className="mx-auto max-w-2xl text-center">
           {variant.section.eyebrow && (
             <Reveal>
-              {variantId === 'a' ? (
+              {variantId === 'd' ? (
+                // Baby blue text is too faint on cream, so the label sits on a deep green pill
+                <p className="mx-auto mb-4 w-fit rounded-full bg-lime-ink px-4 py-1.5 text-base font-semibold uppercase tracking-[0.25em] text-[#fdfdfd] sm:text-lg">
+                  <span className="underline decoration-baby decoration-2 underline-offset-4">
+                    {variant.section.eyebrow}
+                  </span>
+                </p>
+              ) : variantId === 'a' ? (
                 // Lime text needs a dark backing to be readable, so the label sits on a deep green pill
                 <p className="mx-auto mb-4 w-fit rounded-full bg-lime-ink px-4 py-1.5 text-lg font-extrabold uppercase tracking-[0.16em] text-lime [text-shadow:0_0_14px_rgb(118_255_3/0.55)]">
                   {variant.section.eyebrow}

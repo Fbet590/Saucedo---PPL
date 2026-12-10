@@ -7,6 +7,8 @@
 @custom-variant variant-c (&:where([data-variant='c'] *));
 /* Styles that apply only inside the Variant A landing page (lime accent layer) */
 @custom-variant variant-a (&:where([data-variant='a'] *));
+/* Styles that apply only inside the Variant D landing page (baby-blue accent layer) */
+@custom-variant variant-d (&:where([data-variant='d'] *));
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -34,6 +36,10 @@
   --color-lime: var(--lime);
   --color-lime-hover: var(--lime-hover);
   --color-lime-ink: var(--lime-ink);
+  --color-baby: var(--baby);
+  --color-baby-hover: var(--baby-hover);
+  --color-baby-tint: var(--baby-tint);
+  --color-valid: var(--valid);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -90,6 +96,11 @@
   --lime: #76ff03;
   --lime-hover: #64dd17;
   --lime-ink: #132419;
+  --baby: #4fc3f7;
+  --baby-hover: #0288d1;
+  --baby-tint: #bbdefb;
+  /* Neutral success green for form check marks, distinct from the brand green and the accents */
+  --valid: #10b981;
   --chart-1: oklch(0.46 0.1 152);
   --chart-2: oklch(0.7 0.12 55);
   --chart-3: oklch(0.55 0.08 145);
@@ -286,13 +297,15 @@ html.lenis body {
     transform: scale(1.05);
   }
 }
-.animate-lime-glow {
+.animate-lime-glow,
+.animate-baby-glow {
   --glow-strength: 1;
   animation: lime-glow 2.8s ease-in-out infinite;
 }
 /* Dial the glow down 20% on small screens */
 @media (max-width: 639px) {
-  .animate-lime-glow {
+  .animate-lime-glow,
+  .animate-baby-glow {
     --glow-strength: 0.8;
   }
 }
@@ -307,10 +320,23 @@ html.lenis body {
   }
 }
 
+/* Variant D: same hairlines in baby blue */
+[data-variant='d'] .trust-item:nth-child(even) {
+  border-left: 2px solid rgb(79 195 247 / 0.5);
+  padding-left: 0.5rem;
+}
+@media (min-width: 768px) {
+  [data-variant='d'] .trust-item:nth-child(3) {
+    border-left: 2px solid rgb(79 195 247 / 0.5);
+    padding-left: 0.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-floaty,
   .animate-lime-glow,
+  .animate-baby-glow,
   .animate-cta-glow {
     animation: none;
   }

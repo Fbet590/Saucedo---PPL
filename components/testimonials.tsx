@@ -191,7 +191,7 @@ export function Testimonials() {
         </div>
 
         {/* Position dots are shown on Variant A only */}
-        <div role="group" aria-label="Choose a review" className="mt-6 hidden justify-center gap-2 variant-a:flex">
+        <div role="group" aria-label="Choose a review" className="mt-6 hidden justify-center gap-2 variant-a:flex variant-d:flex">
           {REVIEWS.map((r, i) => (
             <button
               key={i}
@@ -201,8 +201,8 @@ export function Testimonials() {
               aria-current={i === active}
               className={`h-2.5 rounded-full transition-all duration-300 ${
                 i === active
-                  ? 'w-6 bg-lime shadow-[0_0_0_1px_rgb(19_36_25/0.35)]'
-                  : 'w-2.5 bg-muted-foreground/30 hover:bg-lime-hover'
+                  ? 'w-6 bg-lime shadow-[0_0_0_1px_rgb(19_36_25/0.35)] variant-d:bg-baby'
+                  : 'w-2.5 bg-muted-foreground/30 hover:bg-lime-hover variant-d:hover:bg-baby-hover'
               }`}
             />
           ))}

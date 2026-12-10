@@ -61,6 +61,8 @@ type TextFieldProps = {
   inputMode?: 'text' | 'tel' | 'email' | 'numeric'
   placeholder: string
   maxLength?: number
+  valid?: boolean
+  enterKeyHint?: 'next' | 'go' | 'done'
   inputRef?: React.Ref<HTMLInputElement>
   onChange: (v: string) => void
   onBlur: () => void
@@ -76,6 +78,8 @@ function TextField({
   inputMode,
   placeholder,
   maxLength,
+  valid,
+  enterKeyHint,
   inputRef,
   onChange,
   onBlur,
@@ -86,8 +90,10 @@ function TextField({
       <label htmlFor={id} className="text-sm font-semibold text-foreground/80">
         {label}
       </label>
+      <div className="relative">
       <input
         ref={inputRef}
+        enterKeyHint={enterKeyHint}
         id={id}
         name={id}
         type={type}
@@ -108,12 +114,29 @@ function TextField({
             if (!e.nativeEvent.isComposing && e.keyCode !== 229) onEnter?.()
           }
         }}
-        className={`rounded-xl border bg-background px-4 py-3.5 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/50 focus:ring-2 ${
+        className={`w-full rounded-xl border bg-background py-3.5 pl-4 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/50 focus:ring-2 ${
           error
             ? 'border-destructive focus:border-destructive focus:ring-destructive/20'
             : 'border-border focus:border-primary focus:ring-primary/20'
         }`}
       />
+      <AnimatePresence initial={false}>
+        {valid && !error && (
+          <motion.span
+            key="valid"
+            role="img"
+            aria-label={`Valid ${label.toLowerCase()}`}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: [0, 0.6, 1], scale: [0.8, 0.95, 1] }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.3, times: [0, 0.2, 1], ease: 'easeOut' }}
+            className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-valid"
+          >
+            <Check className="h-5 w-5" strokeWidth={3} aria-hidden />
+          </motion.span>
+        )}
+      </AnimatePresence>
+      </div>
       <AnimatePresence initial={false}>
         {error && (
           <motion.p
@@ -149,7 +172,23 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
   const [honeypot, setHoneypot] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const firstInputRef = useRef<HTMLInputElement>(null)
+  const phoneRef = useRef<HTMLInputElement>(null)
+  const emailRef = useRef<HTMLInputElement>(null)
+  const focusTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const shouldFocus = useRef(variantId === 'c')
+
+  useEffect(
+    () => () => {
+      if (focusTimer.current) clearTimeout(focusTimer.current)
+    },
+    [],
+  )
+
+  // Short pause so the jump to the next field feels natural, not abrupt
+  function focusLater(ref: React.RefObject<HTMLInputElement | null>) {
+    if (focusTimer.current) clearTimeout(focusTimer.current)
+    focusTimer.current = setTimeout(() => ref.current?.focus(), 150)
+  }
 
   // Reset when a different tier is chosen
   useEffect(() => {
@@ -171,6 +210,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
   const pinnedPrice = variantId === 'c' ? tier?.price : variant.pinned.price
   const showHeader = Boolean(variant.pinned.label || pinnedTitle || pinnedPrice)
   const isOrange = variantId === 'c'
+  const isBlue = variantId === 'd'
 
   const errors = (key: FieldKey) => fieldError(key, values)
   const showError = (key: FieldKey) => (touched[key] ? errors(key) : '')
@@ -178,6 +218,14 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
 
   function update<K extends keyof Values>(key: K, value: Values[K]) {
     setValues((v) => ({ ...v, [key]: value }))
+  }
+
+  // Jump to email only at the moment the phone number becomes complete and valid
+  function handlePhoneChange(raw: string) {
+    const next = formatPhone(raw)
+    const justCompleted = Boolean(getPhoneError(values.phone)) && !getPhoneError(next)
+    update('phone', next)
+    if (justCompleted && getEmailError(values.email)) focusLater(emailRef)
   }
 
   function touch(key: FieldKey) {
@@ -250,7 +298,11 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
   return (
     <div className="mx-auto w-full max-w-lg overflow-hidden rounded-[2rem] border border-border bg-card shadow-[0_30px_80px_-20px_rgb(0_0_0/0.18)]">
       {showHeader && (
-        <div className="flex items-center justify-between gap-4 border-b border-border bg-primary px-6 py-5 sm:px-8">
+        <div
+          className={`flex items-center justify-between gap-4 bg-primary px-6 py-5 sm:px-8 ${
+            isBlue ? 'border-b-2 border-t-[3px] border-b-baby border-t-baby' : 'border-b border-border'
+          }`}
+        >
           <div className="min-w-0">
             {variant.pinned.label && (
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
@@ -277,7 +329,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
             {[1, 2].map((s) => (
               <div
                 key={s}
-                className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${step >= s ? (isOrange ? 'bg-orange' : variantId === 'a' ? 'bg-gradient-to-r from-lime to-primary' : 'bg-primary') : 'bg-border'}`}
+                className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${step >= s ? (isOrange ? 'bg-orange' : variantId === 'a' ? 'bg-gradient-to-r from-lime to-primary' : isBlue ? 'bg-gradient-to-r from-baby to-baby-hover' : 'bg-primary') : 'bg-border'}`}
               />
             ))}
             <span className="ml-2 shrink-0 text-xs font-semibold text-muted-foreground">
@@ -310,9 +362,12 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                     placeholder="Jane Doe"
                     value={values.name}
                     error={showError('name')}
+                    valid={!errors('name')}
+                    enterKeyHint="next"
                     inputRef={firstInputRef}
                     onChange={(v) => update('name', v)}
                     onBlur={() => touch('name')}
+                    onEnter={() => phoneRef.current?.focus()}
                   />
                   <TextField
                     id="phone"
@@ -322,8 +377,12 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                     placeholder="(602) 555-0100"
                     value={values.phone}
                     error={showError('phone')}
-                    onChange={(v) => update('phone', formatPhone(v))}
+                    valid={!errors('phone')}
+                    enterKeyHint="next"
+                    inputRef={phoneRef}
+                    onChange={handlePhoneChange}
                     onBlur={() => touch('phone')}
+                    onEnter={() => emailRef.current?.focus()}
                   />
                   <TextField
                     id="email"
@@ -333,6 +392,9 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                     placeholder="jane@email.com"
                     value={values.email}
                     error={showError('email')}
+                    valid={!errors('email')}
+                    enterKeyHint="go"
+                    inputRef={emailRef}
                     onChange={(v) => update('email', v)}
                     onBlur={() => touch('email')}
                     onEnter={goNext}
@@ -384,8 +446,12 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                           }}
                           className={`inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3.5 text-base font-semibold transition-all duration-200 active:scale-95 ${
                             selected
-                              ? 'border-primary bg-primary text-primary-foreground'
-                              : 'border-border bg-background text-foreground hover:bg-secondary'
+                              ? isBlue
+                                ? 'border-baby bg-baby text-white'
+                                : 'border-primary bg-primary text-primary-foreground'
+                              : isBlue
+                                ? 'border-border bg-background text-foreground hover:border-baby hover:bg-baby-tint'
+                                : 'border-border bg-background text-foreground hover:bg-secondary'
                           }`}
                         >
                           {selected && <Check className="h-4 w-4" aria-hidden />}
