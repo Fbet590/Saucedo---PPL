@@ -350,7 +350,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                 animate="animate"
                 exit="exit"
                 transition={SLIDE.transition}
-                className="relative flex flex-col gap-6"
+                className="relative flex flex-col gap-2"
               >
                 <h3 className="font-display text-2xl font-bold leading-tight text-foreground">
                   Almost done!
@@ -363,13 +363,13 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                   </p>
                 )}
 
-                <fieldset className="flex flex-col gap-3">
-                  <legend className="text-lg font-semibold text-foreground">
+                <fieldset className="flex flex-col gap-4.25">
+                  <legend className="pb-4 text-lg font-semibold text-foreground">
                     Would you like more than one bid for this project? 🙌
                   </legend>
                   <p
                     role="note"
-                    className="rounded-xl border-l-4 border-callout-accent bg-callout px-4 py-3.5 text-base leading-relaxed text-foreground/80"
+                    className="rounded-xl border-l-4 border-callout-accent bg-callout px-4 pb-3.5 pt-2.75 text-base leading-relaxed text-foreground/80"
                   >
                     Prices can differ between companies. Comparing helps you find the best fit for
                     your budget.
