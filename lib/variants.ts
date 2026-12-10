@@ -142,7 +142,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
       line1: 'Your backyard,',
       line2: 'RE-imagined.',
       subhead: 'Get your quote in 20 seconds.',
-      cta: 'Get My Custom Quote',
+      cta: 'Get My Quote',
     },
     section: { eyebrow: 'Free custom quote', title: 'Tell us about your yard.', accent: "We'll do the rest!" },
     mode: 'none',
