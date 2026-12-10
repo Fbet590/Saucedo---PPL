@@ -277,7 +277,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
             {[1, 2].map((s) => (
               <div
                 key={s}
-                className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${step >= s ? (isOrange ? 'bg-orange' : 'bg-primary') : 'bg-border'}`}
+                className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${step >= s ? (isOrange ? 'bg-orange' : variantId === 'a' ? 'bg-gradient-to-r from-lime to-primary' : 'bg-primary') : 'bg-border'}`}
               />
             ))}
             <span className="ml-2 shrink-0 text-xs font-semibold text-muted-foreground">

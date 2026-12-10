@@ -32,15 +32,21 @@ export function CtaQuote({ ctaLabel }: { ctaLabel: string }) {
                   <RevealWords text="you've been picturing?" delay={0.12} />
                 </span>
               </h2>
-              <HeadingAccent align="start" />
-              <a
-                href="#pkg-form"
-                onClick={scrollToForm}
-                className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-lg font-semibold text-accent-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-95"
-              >
-                {ctaLabel}
-                <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-              </a>
+              <HeadingAccent align="start" lime={false} />
+              <span className="relative inline-flex">
+                <span
+                  aria-hidden
+                  className="animate-lime-glow pointer-events-none absolute -inset-1.5 hidden rounded-full bg-lime blur-xl variant-a:block"
+                />
+                <a
+                  href="#pkg-form"
+                  onClick={scrollToForm}
+                  className="group relative inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-lg font-semibold text-accent-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-95"
+                >
+                  {ctaLabel}
+                  <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                </a>
+              </span>
             </div>
           </div>
         </div>

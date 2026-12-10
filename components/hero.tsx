@@ -49,6 +49,12 @@ export function Hero({ variantId }: { variantId: VariantId }) {
     : 'text-4xl min-[400px]:text-5xl sm:text-6xl md:text-7xl'
 
   const isOrange = variantId === 'c'
+  const isLime = variantId === 'a'
+  const priceUnderline = isOrange
+    ? `${size} underline decoration-orange decoration-[3px] underline-offset-[10px]`
+    : isLime
+      ? `${size} underline decoration-lime decoration-4 underline-offset-[10px]`
+      : null
 
   function scrollToForm(e: React.MouseEvent) {
     e.preventDefault()
@@ -65,11 +71,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
               text={hero.line2}
               delay={0.18}
               wordClassName={size}
-              wordClassNames={
-                isOrange
-                  ? { 'Price.': `${size} underline decoration-orange decoration-[3px] underline-offset-[10px]` }
-                  : undefined
-              }
+              wordClassNames={priceUnderline ? { 'Price.': priceUnderline } : undefined}
             />
           </span>
         </h1>
@@ -106,6 +108,12 @@ export function Hero({ variantId }: { variantId: VariantId }) {
               <span
                 aria-hidden
                 className="animate-cta-glow pointer-events-none absolute -inset-1.5 rounded-[18px] bg-orange blur-xl"
+              />
+            )}
+            {isLime && (
+              <span
+                aria-hidden
+                className="animate-lime-glow pointer-events-none absolute -inset-1.5 rounded-full bg-lime blur-xl"
               />
             )}
             <a href="#pkg-form" onClick={scrollToForm} className={isOrange ? ORANGE_CTA : DEFAULT_CTA}>

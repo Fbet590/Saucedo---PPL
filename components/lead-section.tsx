@@ -15,9 +15,20 @@ const STARTER_FEATURE_STYLES = ['text-[#ffffff]', 'text-[#fbfbfb]', 'text-[#f9f9
 function PackageSummary({ variantId }: { variantId: VariantId }) {
   const summary = VARIANTS[variantId].summary
   if (!summary) return null
+  const isLime = variantId === 'a'
   return (
     <Reveal>
-      <div className="overflow-hidden rounded-2xl border border-primary/30 bg-primary text-primary-foreground shadow-[0_12px_40px_-12px_var(--color-primary)]">
+      <div className="relative">
+        {isLime && (
+          <span className="absolute -top-3 right-4 z-10 rotate-3 whitespace-nowrap rounded-md bg-lime px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-lime-ink shadow-md sm:px-3 sm:text-xs">
+            Flat-rate deal
+          </span>
+        )}
+      <div
+        className={`overflow-hidden rounded-2xl border border-primary/30 bg-primary text-primary-foreground shadow-[0_12px_40px_-12px_var(--color-primary)] ${
+          isLime ? 'border-t-[3px] border-t-lime' : ''
+        }`}
+      >
         <div className="flex items-center justify-between gap-4 px-6 py-5">
           <h3 className="text-left font-display text-xl font-bold">{summary.name}</h3>
           {summary.price && (
@@ -44,6 +55,7 @@ function PackageSummary({ variantId }: { variantId: VariantId }) {
           )}
         </div>
       </div>
+      </div>
     </Reveal>
   )
 }
@@ -68,9 +80,16 @@ export function LeadSection({ variantId }: { variantId: VariantId }) {
         <div className="mx-auto max-w-2xl text-center">
           {variant.section.eyebrow && (
             <Reveal>
-              <p className="mb-3 text-base font-semibold uppercase tracking-[0.25em] text-primary sm:text-lg">
-                {variant.section.eyebrow}
-              </p>
+              {variantId === 'a' ? (
+                // Lime text needs a dark backing to be readable, so the label sits on a deep green pill
+                <p className="mx-auto mb-4 w-fit rounded-full bg-lime-ink px-4 py-1.5 text-lg font-extrabold uppercase tracking-[0.16em] text-lime [text-shadow:0_0_14px_rgb(118_255_3/0.55)]">
+                  {variant.section.eyebrow}
+                </p>
+              ) : (
+                <p className="mb-3 text-base font-semibold uppercase tracking-[0.25em] text-primary sm:text-lg">
+                  {variant.section.eyebrow}
+                </p>
+              )}
             </Reveal>
           )}
           <h2 className="font-display text-[clamp(2.25rem,6vw,4rem)] font-extrabold leading-[0.95] tracking-tight text-balance">
@@ -83,7 +102,7 @@ export function LeadSection({ variantId }: { variantId: VariantId }) {
               <RevealWords text={variant.section.accent} delay={0.12} />
             </span>
           </h2>
-          <HeadingAccent />
+          <HeadingAccent lime={false} />
         </div>
 
         <div id="pkg-form" className="mt-10 scroll-mt-6 sm:mt-14 sm:scroll-mt-10">
