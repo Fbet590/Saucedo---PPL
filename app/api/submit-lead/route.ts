@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { isVariantId, resolveLeadMeta, findTier } from '@/lib/variants'
+import { isVariantId, resolveLeadMeta, findTier, toBidsOption } from '@/lib/variants'
 import {
   digitsOnly,
   getEmailError,
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   const name = str('name').trim()
   const email = str('email').trim()
   const phone = digitsOnly(str('phone'))
-  const multipleBids = str('multipleBids')
+  const multipleBids = toBidsOption(str('multipleBids'))
   const variant = str('variant')
 
   if (
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
     getNameError(name) ||
     getEmailError(email) ||
     getPhoneError(phone) ||
-    (multipleBids !== 'Yes' && multipleBids !== 'No')
+    !multipleBids
   ) {
     return ok()
   }
@@ -56,14 +56,19 @@ export async function POST(req: Request) {
   const tier = variant === 'c' ? findTier(str('tier')) : undefined
   const meta = resolveLeadMeta(variant, tier?.id, multipleBids)
 
-  // `name` stays as sent today; the split fields cover a GHL mapping on firstName/lastName
+  // Both camelCase and snake_case keys are sent: the Perez-style GHL workflow reads
+  // full_name / first_name / last_name, and the existing keys stay for anything else.
   const [firstName, ...lastNameParts] = name.split(/\s+/)
+  const lastName = lastNameParts.join(' ')
 
   const payload = {
     name,
     firstName,
-    lastName: lastNameParts.join(' '),
-    phone,
+    lastName,
+    first_name: firstName,
+    last_name: lastName,
+    full_name: name,
+    phone: `+1${phone}`,
     email,
     multipleBids,
     source: 'Landing Page',

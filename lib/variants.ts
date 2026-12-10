@@ -8,6 +8,18 @@ export const STARTER_FEATURES = [
   '10 five-gallon plants',
 ]
 
+// The Multiple Bids answers. The full label the visitor picked is what gets posted to GHL.
+export const BIDS_OPTIONS = ['Yes (Multiple bids is better)', "No (I'm fine with one bid)"] as const
+export type BidsOption = (typeof BIDS_OPTIONS)[number]
+
+// Accepts the exact labels, plus the old bare "Yes" / "No" so a page opened before this
+// change can still submit; those are mapped onto the new labels.
+export function toBidsOption(v: unknown): BidsOption | undefined {
+  if (v === 'Yes') return BIDS_OPTIONS[0]
+  if (v === 'No') return BIDS_OPTIONS[1]
+  return BIDS_OPTIONS.find((o) => o === v)
+}
+
 // Sent to GHL as the "Options" line of projectDetails for every $7K-tier package
 export const STARTER_OPTIONS = 'Turf, Pavers, Decorative Rock, Plants'
 
@@ -195,7 +207,7 @@ export type LeadMeta = {
   value?: number
 }
 
-function buildProjectDetails(budget: string, options: string, multipleBids?: 'Yes' | 'No') {
+function buildProjectDetails(budget: string, options: string, multipleBids?: BidsOption) {
   if (!multipleBids) return undefined
   return [`Budget: ${budget}`, `Options: ${options}`, `Multiple Bids: ${multipleBids}`].join('\n')
 }
@@ -205,7 +217,7 @@ function buildProjectDetails(budget: string, options: string, multipleBids?: 'Ye
 export function resolveLeadMeta(
   variantId: VariantId,
   tierId?: TierId | null,
-  multipleBids?: 'Yes' | 'No',
+  multipleBids?: BidsOption,
 ): LeadMeta {
   const v = VARIANTS[variantId]
   if (variantId === 'c') {
