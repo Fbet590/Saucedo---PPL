@@ -96,7 +96,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
   a: {
     id: 'a',
     hero: {
-      line1: 'Need a third Quote?',
+      line1: 'Need a 3rd Quote?',
       line2: 'Get our Price.',
       subhead: 'Packages Below',
       cta: 'Get My Bid',
@@ -119,7 +119,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
   b: {
     id: 'b',
     hero: {
-      line1: 'Need a third Quote?',
+      line1: 'Need a 3rd Quote?',
       line2: 'Get our Price.',
       subhead: 'Fill out our form below!',
       subheadSize: 'text-xl',
@@ -143,7 +143,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
   c: {
     id: 'c',
     hero: {
-      line1: 'Need a third Quote?',
+      line1: 'Need a 3rd Quote?',
       line2: 'Get our Price.',
       subhead: '3 package tiers. Starting at $7,000.',
       cta: 'Choose My Package',

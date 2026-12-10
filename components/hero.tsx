@@ -6,6 +6,9 @@ import { ArrowRight } from 'lucide-react'
 import { RevealWords } from '@/components/reveal'
 import { VARIANTS, type VariantId } from '@/lib/variants'
 
+// About 15% larger than the headline size at each breakpoint, so a single word stands out.
+const LARGE_WORD_SIZE = 'text-[41px] min-[400px]:text-[55px] sm:text-[69px] md:text-[83px]'
+
 function RotatingSubhead({ lines }: { lines: string[] }) {
   const [index, setIndex] = useState(0)
 
@@ -47,7 +50,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
     <section id="top" className="relative px-4 pt-25 sm:pt-20">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 text-center">
         <h1 className="font-display font-extrabold leading-[0.95] tracking-tight text-balance">
-          <RevealWords text={hero.line1} wordClassName={size} />
+          <RevealWords text={hero.line1} wordClassName={size} wordClassNames={{ '3rd': LARGE_WORD_SIZE }} />
           <span className="block text-primary">
             <RevealWords text={hero.line2} delay={0.18} wordClassName={size} />
           </span>
