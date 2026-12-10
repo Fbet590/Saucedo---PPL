@@ -76,6 +76,7 @@ export type VariantConfig = {
   }
   section: { eyebrow: string; title: string; accent: string }
   mode: 'summary' | 'tiers' | 'none'
+  sectionCta?: string
   summary?: { name: string; price: string; note?: string }
   pinned: { label: string; title: string; price?: string }
   offer: string
@@ -92,9 +93,10 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
       line1: 'Need a third Quote?',
       line2: 'Get our Price.',
       subhead: '$7,000 Flat-Rate Backyard Package',
-      cta: 'Get My $7,000 Package',
+      cta: 'Get My Bid',
     },
     section: { eyebrow: 'One flat price', title: 'Everything included.', accent: 'No surprises.' },
+    sectionCta: 'Get My $7,000 Package',
     mode: 'summary',
     summary: { name: 'Flat-Rate Backyard Package', price: '$7,000' },
     pinned: { label: 'Your package', title: '$7,000 package' },

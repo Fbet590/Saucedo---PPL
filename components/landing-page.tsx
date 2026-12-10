@@ -10,7 +10,7 @@ import { SiteFooter } from '@/components/site-footer'
 import { VARIANTS, type VariantId } from '@/lib/variants'
 
 export function LandingPage({ variant }: { variant: VariantId }) {
-  const { cta } = VARIANTS[variant].hero
+  const cta = VARIANTS[variant].sectionCta ?? VARIANTS[variant].hero.cta
   return (
     <>
       <main>
