@@ -26,7 +26,8 @@ const SLIDE = {
   transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] as const },
 }
 
-type Step = 1 | 2 | 3 | 4
+// 1 = contact info, 2 = multiple-bids question, 3 = success
+type Step = 1 | 2 | 3
 type BidsAnswer = 'Yes' | 'No' | ''
 type Values = { name: string; phone: string; email: string; bids: BidsAnswer }
 type FieldKey = 'name' | 'phone' | 'email' | 'bids'
@@ -46,10 +47,9 @@ function fieldError(key: FieldKey, v: Values) {
   }
 }
 
-const STEP_FIELDS: Record<1 | 2 | 3, FieldKey[]> = {
-  1: ['name'],
-  2: ['phone', 'email'],
-  3: ['bids'],
+const STEP_FIELDS: Record<1 | 2, FieldKey[]> = {
+  1: ['name', 'phone', 'email'],
+  2: ['bids'],
 }
 
 type TextFieldProps = {
@@ -162,7 +162,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
 
   // Focus the first field after a transition, but never on first page load
   useEffect(() => {
-    if (step === 4 || !shouldFocus.current) return
+    if (step === 3 || !shouldFocus.current) return
     const t = setTimeout(() => firstInputRef.current?.focus({ preventScroll: true }), 420)
     return () => clearTimeout(t)
   }, [step, tierId])
@@ -173,7 +173,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
 
   const errors = (key: FieldKey) => fieldError(key, values)
   const showError = (key: FieldKey) => (touched[key] ? errors(key) : '')
-  const stepValid = (s: 1 | 2 | 3) => STEP_FIELDS[s].every((k) => !errors(k))
+  const stepValid = (s: 1 | 2) => STEP_FIELDS[s].every((k) => !errors(k))
 
   function update<K extends keyof Values>(key: K, value: Values[K]) {
     setValues((v) => ({ ...v, [key]: value }))
@@ -184,15 +184,14 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
   }
 
   function goNext() {
-    if (step === 1 || step === 2) {
-      if (!stepValid(step)) {
-        STEP_FIELDS[step].forEach(touch)
-        return
-      }
-      shouldFocus.current = true
-      setDir(1)
-      setStep((s) => (s + 1) as Step)
+    if (step !== 1) return
+    if (!stepValid(1)) {
+      STEP_FIELDS[1].forEach(touch)
+      return
     }
+    shouldFocus.current = true
+    setDir(1)
+    setStep(2)
   }
 
   function goBack() {
@@ -206,12 +205,12 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
   }
 
   async function handleSubmit() {
-    if (step !== 3 || submitting || !stepValid(3)) return
+    if (step !== 2 || submitting || !stepValid(1) || !stepValid(2)) return
 
     // Honeypot: pretend it worked, send nothing
     if (honeypot) {
       setDir(1)
-      setStep(4)
+      setStep(3)
       return
     }
 
@@ -242,7 +241,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
 
     setSubmitting(false)
     setDir(1)
-    setStep(4)
+    setStep(3)
   }
 
   const firstName = values.name.trim().split(/\s+/)[0]
@@ -267,16 +266,16 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
       </div>
 
       <div className="relative p-4 sm:p-10">
-        {step !== 4 && (
-          <div className="mb-8 flex items-center gap-2" aria-label={`Step ${step} of 3`}>
-            {[1, 2, 3].map((s) => (
+        {step !== 3 && (
+          <div className="mb-8 flex items-center gap-2" aria-label={`Step ${step} of 2`}>
+            {[1, 2].map((s) => (
               <div
                 key={s}
                 className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${step >= s ? 'bg-primary' : 'bg-border'}`}
               />
             ))}
             <span className="ml-2 shrink-0 text-xs font-semibold text-muted-foreground">
-              {step} / 3
+              {step} / 2
             </span>
           </div>
         )}
@@ -295,46 +294,21 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                 className="flex flex-col gap-6"
               >
                 <h3 className="font-display text-2xl font-bold leading-tight text-foreground">
-                  {'How can we get in touch?'}
-                </h3>
-                <TextField
-                  id="name"
-                  label="Full name"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Jane Doe"
-                  value={values.name}
-                  error={showError('name')}
-                  inputRef={firstInputRef}
-                  onChange={(v) => update('name', v)}
-                  onBlur={() => touch('name')}
-                  onEnter={goNext}
-                />
-                <NavButtons
-                  backLabel={onBackToTiers ? 'Packages' : undefined}
-                  onBack={onBackToTiers ? goBack : undefined}
-                  nextLabel="Continue"
-                  disabled={!stepValid(1)}
-                  onNext={goNext}
-                />
-              </motion.div>
-            )}
-
-            {step === 2 && (
-              <motion.div
-                key="step-2"
-                custom={dir}
-                variants={SLIDE}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                transition={SLIDE.transition}
-                className="flex flex-col gap-6"
-              >
-                <h3 className="font-display text-2xl font-bold leading-tight text-foreground">
-                  {`Nice to meet you${firstName ? `, ${firstName}` : ''}. How do we reach you?`}
+                  How can we reach you?
                 </h3>
                 <div className="flex flex-col gap-5">
+                  <TextField
+                    id="name"
+                    label="Full name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Jane Doe"
+                    value={values.name}
+                    error={showError('name')}
+                    inputRef={firstInputRef}
+                    onChange={(v) => update('name', v)}
+                    onBlur={() => touch('name')}
+                  />
                   <TextField
                     id="phone"
                     label="Phone number"
@@ -344,7 +318,6 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                     placeholder="(602) 555-0100"
                     value={values.phone}
                     error={showError('phone')}
-                    inputRef={firstInputRef}
                     onChange={(v) => update('phone', formatPhone(v))}
                     onBlur={() => touch('phone')}
                   />
@@ -363,18 +336,18 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                   />
                 </div>
                 <NavButtons
-                  backLabel="Back"
-                  onBack={goBack}
+                  backLabel={onBackToTiers ? 'Packages' : undefined}
+                  onBack={onBackToTiers ? goBack : undefined}
                   nextLabel="Continue"
-                  disabled={!stepValid(2)}
+                  disabled={!stepValid(1)}
                   onNext={goNext}
                 />
               </motion.div>
             )}
 
-            {step === 3 && (
+            {step === 2 && (
               <motion.div
-                key="step-3"
+                key="step-2"
                 custom={dir}
                 variants={SLIDE}
                 initial="initial"
@@ -452,16 +425,16 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                   backLabel="Back"
                   onBack={goBack}
                   nextLabel={submitting ? 'Sending…' : 'Submit'}
-                  disabled={!stepValid(3) || submitting}
+                  disabled={!stepValid(2) || submitting}
                   onNext={handleSubmit}
                   hideArrow={submitting}
                 />
               </motion.div>
             )}
 
-            {step === 4 && (
+            {step === 3 && (
               <motion.div
-                key="step-4"
+                key="step-3"
                 custom={dir}
                 variants={SLIDE}
                 initial="initial"
