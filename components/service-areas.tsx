@@ -4,21 +4,19 @@ import { MapPin } from 'lucide-react'
 import { Reveal, RevealWords } from '@/components/reveal'
 
 const AREAS = [
-  'Buckeye',
-  'Litchfield Park',
-  'Goodyear',
-  'Avondale',
-  'Waddell',
-  'Surprise',
-  'Tolleson',
-  'Laveen',
+  'Phoenix',
+  'Mesa',
+  'Gilbert',
+  'Chandler',
+  'Scottsdale',
+  'Tempe',
+  'Glendale',
   'Peoria',
-  'Sun City',
 ]
 
 export function ServiceAreas() {
   return (
-    <section id="areas" className="px-4 py-24 sm:py-32">
+    <section id="areas" className="bg-secondary/40 px-4 py-20 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
@@ -29,7 +27,7 @@ export function ServiceAreas() {
           <h2 className="font-display font-extrabold leading-[0.95] tracking-tight text-balance">
             <RevealWords text="Proudly serving" wordClassName="text-4xl" />{' '}
             <span className="text-primary">
-              <RevealWords text="the West Valley." delay={0.12} wordClassName="text-4xl" />
+              <RevealWords text="the Phoenix Valley." delay={0.12} wordClassName="text-4xl" />
             </span>
           </h2>
         </div>

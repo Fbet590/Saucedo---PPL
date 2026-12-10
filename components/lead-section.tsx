@@ -1,0 +1,113 @@
+'use client'
+
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Check } from 'lucide-react'
+import { Reveal, RevealWords } from '@/components/reveal'
+import { LeadForm } from '@/components/lead-form'
+import { TierAccordion } from '@/components/tier-accordion'
+import { STARTER_FEATURES, VARIANTS, type TierId, type VariantId } from '@/lib/variants'
+
+function PackageSummary({ variantId }: { variantId: VariantId }) {
+  const summary = VARIANTS[variantId].summary
+  if (!summary) return null
+  return (
+    <Reveal>
+      <div className="overflow-hidden rounded-2xl border border-primary/30 bg-primary text-primary-foreground shadow-[0_12px_40px_-12px_var(--color-primary)]">
+        <div className="flex items-center justify-between gap-4 px-6 py-5">
+          <h3 className="text-left font-display text-xl font-bold">{summary.name}</h3>
+          <span className="shrink-0 font-display text-2xl font-extrabold tracking-tight">
+            {summary.price}
+          </span>
+        </div>
+        <div className="border-t border-primary-foreground/20 px-6 pb-6 pt-5">
+          <ul className="flex flex-col gap-3">
+            {STARTER_FEATURES.map((f) => (
+              <li key={f} className="flex items-start gap-3 text-base">
+                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary-foreground/20">
+                  <Check className="h-3.5 w-3.5 text-primary-foreground" aria-hidden />
+                </span>
+                <span className="text-primary-foreground/90">{f}</span>
+              </li>
+            ))}
+          </ul>
+          {summary.note && (
+            <p className="mt-5 border-t border-primary-foreground/20 pt-4 text-pretty text-base font-medium text-primary-foreground/90">
+              {summary.note}
+            </p>
+          )}
+        </div>
+      </div>
+    </Reveal>
+  )
+}
+
+export function LeadSection({ variantId }: { variantId: VariantId }) {
+  const variant = VARIANTS[variantId]
+  const [tierId, setTierId] = useState<TierId | null>(null)
+
+  function selectTier(id: TierId) {
+    setTierId(id)
+    setTimeout(() => {
+      document.getElementById('pkg-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 80)
+  }
+
+  return (
+    <section
+      id="packages"
+      className="relative flex flex-col items-center overflow-hidden bg-background px-4 py-20 sm:py-32"
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <Reveal>
+            <p className="mb-3 text-base font-semibold uppercase tracking-[0.25em] text-primary sm:text-lg">
+              {variant.section.eyebrow}
+            </p>
+          </Reveal>
+          <h2 className="font-display text-[clamp(2.25rem,6vw,4rem)] font-extrabold leading-[0.95] tracking-tight text-balance">
+            <RevealWords text={variant.section.title} />{' '}
+            <span className="text-primary">
+              <RevealWords text={variant.section.accent} delay={0.12} />
+            </span>
+          </h2>
+        </div>
+
+        <div id="pkg-form" className="mt-10 scroll-mt-6 sm:mt-14 sm:scroll-mt-10">
+          {variant.mode === 'tiers' ? (
+            <AnimatePresence mode="wait" initial={false}>
+              {tierId === null ? (
+                <motion.div
+                  key="tiers"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <TierAccordion onSelect={selectTier} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={`form-${tierId}`}
+                  initial={{ opacity: 0, y: 28 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <LeadForm variantId={variantId} tierId={tierId} onBackToTiers={() => setTierId(null)} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          ) : (
+            <div className="mx-auto flex w-full max-w-lg flex-col gap-5">
+              {variant.mode === 'summary' && <PackageSummary variantId={variantId} />}
+              <Reveal>
+                <LeadForm variantId={variantId} />
+              </Reveal>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
