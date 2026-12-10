@@ -250,9 +250,11 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
       {/* Pinned package header — visible on every step */}
       <div className="flex items-center justify-between gap-4 border-b border-border bg-primary px-6 py-5 sm:px-8">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
-            {variant.pinned.label}
-          </p>
+          {variant.pinned.label && (
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
+              {variant.pinned.label}
+            </p>
+          )}
           <p className="mt-0.5 text-balance font-display text-xl font-extrabold leading-tight text-primary-foreground">
             {pinnedTitle}
           </p>
@@ -352,13 +354,6 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                 transition={SLIDE.transition}
                 className="relative flex flex-col gap-2"
               >
-                {variant.showFlatRateBadge && (
-                  <p className="inline-flex w-fit items-center gap-2 rounded-full bg-accent/25 px-3.5 py-1.5 text-sm font-semibold text-accent-foreground">
-                    <Check className="h-4 w-4 text-primary" aria-hidden />
-                    Ask about our $7,000 flat-rate option
-                  </p>
-                )}
-
                 <fieldset className="flex flex-col gap-4.25">
                   <legend className="pb-4 text-2xl font-bold leading-[1.4] text-foreground">
                     Would you like more than one bid for this project? 🙌

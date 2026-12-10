@@ -83,7 +83,6 @@ export type VariantConfig = {
   packageLabel: string
   impliedBudget: string
   value?: number
-  showFlatRateBadge?: boolean
 }
 
 export const VARIANTS: Record<VariantId, VariantConfig> = {
@@ -151,16 +150,15 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     hero: {
       line1: 'Your backyard,',
       line2: 'reimagined.',
-      subhead: 'Get a custom quote in 60 seconds.',
+      subhead: 'Get your quote in 20 seconds.',
       cta: 'Get My Custom Quote',
     },
     section: { eyebrow: 'Free custom quote', title: 'Tell us about your yard.', accent: "We'll do the rest." },
     mode: 'none',
-    pinned: { label: 'Your request', title: 'Custom Backyard Quote' },
+    pinned: { label: '', title: 'Your Details' },
     offer: 'No Price - Custom Quote',
     packageLabel: 'Custom Backyard Quote',
     impliedBudget: 'Custom — awaiting consultation',
-    showFlatRateBadge: true,
   },
   e: {
     id: 'e',
