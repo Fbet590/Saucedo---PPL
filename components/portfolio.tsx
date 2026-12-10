@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { Reveal, RevealWords } from '@/components/reveal'
+import { HeadingAccent } from '@/components/heading-accent'
 
 function scrollToForm(e: React.MouseEvent) {
   e.preventDefault()
@@ -59,6 +60,7 @@ export function Portfolio({ ctaLabel }: { ctaLabel: string }) {
                 <RevealWords text="for itself." delay={0.12} />
               </span>
             </h2>
+            <HeadingAccent align="start" />
           </div>
           <Reveal delay={0.15}>
             <a

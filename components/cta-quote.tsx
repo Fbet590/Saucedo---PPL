@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { RevealWords } from '@/components/reveal'
+import { HeadingAccent } from '@/components/heading-accent'
 
 export function CtaQuote({ ctaLabel }: { ctaLabel: string }) {
   function scrollToForm(e: React.MouseEvent) {
@@ -31,6 +32,7 @@ export function CtaQuote({ ctaLabel }: { ctaLabel: string }) {
                   <RevealWords text="you've been picturing?" delay={0.12} />
                 </span>
               </h2>
+              <HeadingAccent align="start" />
               <a
                 href="#pkg-form"
                 onClick={scrollToForm}

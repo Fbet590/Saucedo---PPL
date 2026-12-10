@@ -26,19 +26,25 @@ export function TierSelect({ onSelect }: { onSelect: (id: TierId) => void }) {
   }
 
   return (
-    <fieldset className="mx-auto flex w-full min-w-0 max-w-lg flex-col gap-3">
+    <fieldset className="mx-auto flex w-full min-w-0 max-w-lg flex-col gap-4">
       <legend className="sr-only">Choose your package</legend>
       {TIERS.map((tier, i) => {
         const isPicked = picked === tier.id
         const isDimmed = picked !== null && !isPicked
+
+        // Size and border weight stay fixed per tier so selecting never shifts the layout.
+        // The 105% scale is desktop-only; on mobile the emphasis is border + glow.
+        const frame = tier.featured ? 'border-[3px] sm:scale-105' : 'border-2'
+        const tone = isPicked
+          ? 'border-orange bg-orange-tint text-foreground shadow-lg'
+          : tier.featured
+            ? 'border-orange bg-primary text-primary-foreground shadow-[0_0_0_4px_rgb(245_124_0/0.14),0_16px_40px_-12px_rgb(245_124_0/0.6)]'
+            : 'border-primary/25 bg-card text-card-foreground'
+
         return (
           <Reveal key={tier.id} delay={i * 0.08}>
             <label
-              className={`flex cursor-pointer items-center justify-between gap-4 rounded-2xl border px-5 py-5 transition-all duration-300 focus-within:ring-2 focus-within:ring-ring sm:px-6 ${
-                tier.featured
-                  ? 'border-primary/30 bg-primary text-primary-foreground shadow-[0_12px_40px_-12px_var(--color-primary)]'
-                  : 'border-border bg-card text-card-foreground hover:bg-secondary'
-              } ${isPicked ? 'scale-[1.02] ring-2 ring-accent' : ''} ${isDimmed ? 'opacity-60' : ''}`}
+              className={`relative flex cursor-pointer items-center justify-between gap-4 rounded-2xl px-5 py-5 transition-all duration-300 hover:-translate-y-1 hover:border-orange hover:shadow-xl focus-within:ring-2 focus-within:ring-ring sm:px-6 ${frame} ${tone} ${isDimmed ? 'opacity-60' : ''}`}
             >
               <input
                 type="radio"
@@ -49,25 +55,25 @@ export function TierSelect({ onSelect }: { onSelect: (id: TierId) => void }) {
                 onChange={() => pick(tier.id)}
                 className="sr-only"
               />
+              {tier.featured && (
+                <span className="absolute -top-3.5 right-4 rotate-3 rounded-md bg-orange px-3 py-1 text-[13px] font-extrabold uppercase tracking-wider whitespace-nowrap text-accent-foreground shadow-md [text-shadow:0_1px_1px_rgb(0_0_0/0.25)]">
+                  Most popular
+                </span>
+              )}
               <span className="flex min-w-0 items-center gap-3.5">
                 <span
                   aria-hidden
                   className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-300 ${
-                    tier.featured
-                      ? `border-primary-foreground/60 ${isPicked ? 'bg-primary-foreground text-primary' : ''}`
-                      : `border-border ${isPicked ? 'border-primary bg-primary text-primary-foreground' : ''}`
+                    isPicked
+                      ? 'border-orange bg-orange text-accent-foreground'
+                      : tier.featured
+                        ? 'border-primary-foreground/60'
+                        : 'border-border'
                   }`}
                 >
                   {isPicked && <Check className="h-3.5 w-3.5" />}
                 </span>
-                <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-left">
-                  <span className="font-display text-xl font-bold">{tier.name}</span>
-                  {tier.featured && (
-                    <span className="whitespace-nowrap rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-accent-foreground">
-                      Most popular
-                    </span>
-                  )}
-                </span>
+                <span className="font-display text-xl font-bold">{tier.name}</span>
               </span>
               <span className="shrink-0 font-display text-2xl font-extrabold tracking-tight">{tier.price}</span>
             </label>

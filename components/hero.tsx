@@ -9,6 +9,13 @@ import { VARIANTS, type VariantId } from '@/lib/variants'
 // About 15% larger than the headline size at each breakpoint, so a single word stands out.
 const LARGE_WORD_SIZE = 'text-[41px] min-[400px]:text-[55px] sm:text-[69px] md:text-[83px]'
 
+const DEFAULT_CTA =
+  'group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 py-4 text-lg font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-95 sm:px-7 sm:text-xl'
+
+// Variant C: solid orange, lifts and darkens on hover
+const ORANGE_CTA =
+  'group relative inline-flex items-center gap-2 whitespace-nowrap rounded-[12px] bg-orange px-6 py-4 text-lg font-bold text-accent-foreground shadow-[0_6px_18px_-4px_rgb(245_124_0/0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-hover hover:shadow-[0_14px_30px_-6px_rgb(230_81_0/0.6)] active:translate-y-0 active:scale-95 sm:px-8 sm:text-xl'
+
 function RotatingSubhead({ lines }: { lines: string[] }) {
   const [index, setIndex] = useState(0)
 
@@ -41,6 +48,8 @@ export function Hero({ variantId }: { variantId: VariantId }) {
     ? 'text-3xl min-[400px]:text-4xl sm:text-5xl md:text-6xl'
     : 'text-4xl min-[400px]:text-5xl sm:text-6xl md:text-7xl'
 
+  const isOrange = variantId === 'c'
+
   function scrollToForm(e: React.MouseEvent) {
     e.preventDefault()
     document.getElementById('pkg-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -52,7 +61,16 @@ export function Hero({ variantId }: { variantId: VariantId }) {
         <h1 className="font-display font-extrabold leading-[0.95] tracking-tight text-balance">
           <RevealWords text={hero.line1} wordClassName={size} wordClassNames={{ '3rd': LARGE_WORD_SIZE }} />
           <span className="block text-primary">
-            <RevealWords text={hero.line2} delay={0.18} wordClassName={size} />
+            <RevealWords
+              text={hero.line2}
+              delay={0.18}
+              wordClassName={size}
+              wordClassNames={
+                isOrange
+                  ? { 'Price.': `${size} underline decoration-orange decoration-[3px] underline-offset-[10px]` }
+                  : undefined
+              }
+            />
           </span>
         </h1>
 
@@ -83,14 +101,18 @@ export function Hero({ variantId }: { variantId: VariantId }) {
           transition={{ duration: 0.8, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
           className="mt-3 flex flex-col items-center gap-4"
         >
-          <a
-            href="#pkg-form"
-            onClick={scrollToForm}
-            className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 py-4 text-lg font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-95 sm:px-7 sm:text-xl"
-          >
-            {hero.cta}
-            <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-          </a>
+          <div className="relative flex">
+            {isOrange && (
+              <span
+                aria-hidden
+                className="animate-cta-glow pointer-events-none absolute -inset-1.5 rounded-[18px] bg-orange blur-xl"
+              />
+            )}
+            <a href="#pkg-form" onClick={scrollToForm} className={isOrange ? ORANGE_CTA : DEFAULT_CTA}>
+              {hero.cta}
+              <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+            </a>
+          </div>
           {hero.trustLine && (
             <p className="max-w-md text-pretty text-base font-medium text-muted-foreground">{hero.trustLine}</p>
           )}
