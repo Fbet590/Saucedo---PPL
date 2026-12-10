@@ -93,8 +93,8 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     id: 'a',
     hero: {
       eyebrow: EYEBROW,
-      line1: 'Skip the Quotes.',
-      line2: 'Know the Price.',
+      line1: 'Need a third Quote?',
+      line2: 'Get our Price.',
       subhead: '$7,000 Flat-Rate Backyard Package',
       cta: 'Get My $7,000 Package',
     },
@@ -111,8 +111,8 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     id: 'b',
     hero: {
       eyebrow: EYEBROW,
-      line1: 'Skip the Quotes.',
-      line2: 'Know the Price.',
+      line1: 'Need a third Quote?',
+      line2: 'Get our Price.',
       subhead: 'Backyard packages starting at $7,000.',
       cta: 'Get My Package Price',
     },
@@ -133,8 +133,8 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     id: 'c',
     hero: {
       eyebrow: EYEBROW,
-      line1: 'Skip the Quotes.',
-      line2: 'Know the Price.',
+      line1: 'Need a third Quote?',
+      line2: 'Get our Price.',
       subhead: '3 package tiers. Starting at $7,000.',
       cta: 'Choose My Package',
     },
