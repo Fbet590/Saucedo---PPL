@@ -17,7 +17,6 @@ import {
   getEmailError,
   getNameError,
   getPhoneError,
-  getZipError,
 } from '@/lib/validation'
 
 const SLIDE = {
@@ -29,10 +28,10 @@ const SLIDE = {
 
 type Step = 1 | 2 | 3 | 4
 type BidsAnswer = 'Yes' | 'No' | ''
-type Values = { name: string; phone: string; email: string; zip: string; bids: BidsAnswer }
-type FieldKey = 'name' | 'phone' | 'email' | 'zip' | 'bids'
+type Values = { name: string; phone: string; email: string; bids: BidsAnswer }
+type FieldKey = 'name' | 'phone' | 'email' | 'bids'
 
-const EMPTY: Values = { name: '', phone: '', email: '', zip: '', bids: '' }
+const EMPTY: Values = { name: '', phone: '', email: '', bids: '' }
 
 function fieldError(key: FieldKey, v: Values) {
   switch (key) {
@@ -42,8 +41,6 @@ function fieldError(key: FieldKey, v: Values) {
       return getPhoneError(v.phone)
     case 'email':
       return getEmailError(v.email)
-    case 'zip':
-      return getZipError(v.zip)
     case 'bids':
       return v.bids ? '' : REQUIRED
   }
@@ -52,7 +49,7 @@ function fieldError(key: FieldKey, v: Values) {
 const STEP_FIELDS: Record<1 | 2 | 3, FieldKey[]> = {
   1: ['name'],
   2: ['phone', 'email'],
-  3: ['zip', 'bids'],
+  3: ['bids'],
 }
 
 type TextFieldProps = {
@@ -227,7 +224,6 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
           name: values.name.trim(),
           phone: digitsOnly(values.phone),
           email: values.email.trim(),
-          zip: values.zip.trim(),
           multipleBids: values.bids,
           variant: variantId,
           tier: tierId ?? undefined,
@@ -270,7 +266,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
         )}
       </div>
 
-      <div className="relative p-6 sm:p-10">
+      <div className="relative p-4 sm:p-10">
         {step !== 4 && (
           <div className="mb-8 flex items-center gap-2" aria-label={`Step ${step} of 3`}>
             {[1, 2, 3].map((s) => (
@@ -299,7 +295,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                 className="flex flex-col gap-6"
               >
                 <h3 className="font-display text-2xl font-bold leading-tight text-foreground">
-                  {"What's your name?"}
+                  {'How can we get in touch?'}
                 </h3>
                 <TextField
                   id="name"
@@ -388,7 +384,7 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                 className="relative flex flex-col gap-6"
               >
                 <h3 className="font-display text-2xl font-bold leading-tight text-foreground">
-                  Almost done. Where is the project?
+                  Almost done!
                 </h3>
 
                 {variant.showFlatRateBadge && (
@@ -397,21 +393,6 @@ export function LeadForm({ variantId, tierId, onBackToTiers }: LeadFormProps) {
                     Ask about our $7,000 flat-rate option
                   </p>
                 )}
-
-                <TextField
-                  id="zip"
-                  label="Zip code"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="postal-code"
-                  placeholder="85001"
-                  maxLength={5}
-                  value={values.zip}
-                  error={showError('zip')}
-                  inputRef={firstInputRef}
-                  onChange={(v) => update('zip', digitsOnly(v).slice(0, 5))}
-                  onBlur={() => touch('zip')}
-                />
 
                 <fieldset className="flex flex-col gap-3">
                   <legend className="text-base font-semibold text-foreground">
@@ -516,12 +497,12 @@ type NavButtonsProps = {
 
 function NavButtons({ backLabel, onBack, nextLabel, disabled, hideArrow, onNext }: NavButtonsProps) {
   return (
-    <div className="flex gap-3">
+    <div className="flex gap-2 sm:gap-3">
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-border px-3.5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary sm:px-5"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
           {backLabel}
@@ -531,7 +512,7 @@ function NavButtons({ backLabel, onBack, nextLabel, disabled, hideArrow, onNext 
         type="button"
         onClick={onNext}
         disabled={disabled}
-        className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.02] active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+        className="group inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.02] active:scale-95 disabled:pointer-events-none disabled:opacity-40 sm:px-6"
       >
         {nextLabel}
         {!hideArrow && (

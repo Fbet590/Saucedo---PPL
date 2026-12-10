@@ -5,7 +5,6 @@ import {
   getEmailError,
   getNameError,
   getPhoneError,
-  getZipError,
 } from '@/lib/validation'
 
 const DEFAULT_GHL_WEBHOOK =
@@ -39,7 +38,6 @@ export async function POST(req: Request) {
   const name = str('name').trim()
   const email = str('email').trim()
   const phone = digitsOnly(str('phone'))
-  const zip = str('zip').trim()
   const multipleBids = str('multipleBids')
   const variant = str('variant')
 
@@ -48,7 +46,6 @@ export async function POST(req: Request) {
     getNameError(name) ||
     getEmailError(email) ||
     getPhoneError(phone) ||
-    getZipError(zip) ||
     (multipleBids !== 'Yes' && multipleBids !== 'No')
   ) {
     return ok()
@@ -63,7 +60,6 @@ export async function POST(req: Request) {
     name,
     phone,
     email,
-    zip,
     multipleBids,
     source: 'Landing Page',
     offer: meta.offer,
