@@ -39,6 +39,8 @@ type RevealTextProps = {
   text: string
   className?: string
   wordClassName?: string
+  // Replaces wordClassName for specific words, e.g. to size one word up
+  wordClassNames?: Record<string, string>
   delay?: number
 }
 
@@ -47,6 +49,7 @@ export function RevealWords({
   text,
   className,
   wordClassName,
+  wordClassNames,
   delay = 0,
 }: RevealTextProps) {
   const words = text.split(' ')
@@ -55,7 +58,7 @@ export function RevealWords({
       {words.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
-          className={`inline-block ${wordClassName ?? ''}`}
+          className={`inline-block ${wordClassNames?.[word] ?? wordClassName ?? ''}`}
           initial={{ opacity: 0, y: '0.35em' }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
