@@ -78,7 +78,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     id: 'a',
     hero: {
       line1: 'Need a 3rd Quote?',
-      line2: 'Get our Price.',
+      line2: 'Get our Pricing.',
       subhead: 'Packages Below',
       cta: 'Get My Bid',
     },
@@ -90,7 +90,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     },
     sectionCta: 'Get My $7,000 Package',
     mode: 'summary',
-    summary: { name: 'Flat-Rate Backyard Package', price: '$7,000' },
+    summary: { name: 'Flat-Rate Backyard Package', price: '$7,000', featureSize: 'text-base' },
     pinned: { label: '', title: '' },
     offer: 'Locked $7K Flat-Rate Package',
     packageLabel: '$7,000 Flat-Rate Backyard Package',

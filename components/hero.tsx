@@ -12,6 +12,9 @@ const LARGE_WORD_SIZE = 'text-[60px]'
 const DEFAULT_CTA =
   'group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 py-4 text-lg font-semibold text-primary-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-95 sm:px-7 sm:text-xl'
 
+// Variant A: same green button with near-white text
+const LIME_CTA = DEFAULT_CTA.replace('text-primary-foreground', 'text-[#fcfcfc]')
+
 // Variant C: solid orange, lifts and darkens on hover
 const ORANGE_CTA =
   'group relative inline-flex items-center gap-2 whitespace-nowrap rounded-[12px] bg-orange px-6 py-4 text-lg font-bold text-accent-foreground shadow-[0_6px_18px_-4px_rgb(245_124_0/0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-hover hover:shadow-[0_14px_30px_-6px_rgb(230_81_0/0.6)] active:translate-y-0 active:scale-95 sm:px-8 sm:text-xl'
@@ -50,6 +53,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
 
   const isOrange = variantId === 'c'
   const isLime = variantId === 'a'
+  const keyWord = hero.line2.split(' ').pop() ?? ''
   const priceUnderline = isOrange
     ? `${size} underline decoration-orange decoration-[3px] underline-offset-[10px]`
     : isLime
@@ -71,7 +75,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
               text={hero.line2}
               delay={0.18}
               wordClassName={size}
-              wordClassNames={priceUnderline ? { 'Price.': priceUnderline } : undefined}
+              wordClassNames={priceUnderline ? { [keyWord]: priceUnderline } : undefined}
             />
           </span>
         </h1>
@@ -116,7 +120,7 @@ export function Hero({ variantId }: { variantId: VariantId }) {
                 className="animate-lime-glow pointer-events-none absolute -inset-1.5 rounded-full bg-lime blur-xl"
               />
             )}
-            <a href="#pkg-form" onClick={scrollToForm} className={isOrange ? ORANGE_CTA : DEFAULT_CTA}>
+            <a href="#pkg-form" onClick={scrollToForm} className={isOrange ? ORANGE_CTA : isLime ? LIME_CTA : DEFAULT_CTA}>
               {hero.cta}
               <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </a>
