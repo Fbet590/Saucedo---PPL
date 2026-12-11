@@ -9,14 +9,14 @@ export const STARTER_FEATURES = [
 ]
 
 // The Multiple Bids answers. The full label the visitor picked is what gets posted to GHL.
-export const BIDS_OPTIONS = ['Yes (Multiple bids is better)', "No (I'm fine with one bid)"] as const
+export const BIDS_OPTIONS = ['Yes (Multiple bids is better)', 'No (I only need a bid from one company)'] as const
 export type BidsOption = (typeof BIDS_OPTIONS)[number]
 
-// Accepts the exact labels, plus the old bare "Yes" / "No" so a page opened before this
-// change can still submit; those are mapped onto the new labels.
+// Accepts the current labels, plus earlier wordings, so a page opened before a label change
+// can still submit; those are mapped onto the current labels.
 export function toBidsOption(v: unknown): BidsOption | undefined {
   if (v === 'Yes') return BIDS_OPTIONS[0]
-  if (v === 'No') return BIDS_OPTIONS[1]
+  if (v === 'No' || v === "No (I'm fine with one bid)") return BIDS_OPTIONS[1]
   return BIDS_OPTIONS.find((o) => o === v)
 }
 
